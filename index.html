@@ -5514,6 +5514,101 @@ header .kd-rule em{display:none}
 }
 @media (prefers-reduced-motion:reduce){#where .ae-hint .dot::after{animation:none}}
 
+/* ===== v55: before / after SEO ===== */
+#where .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#where .ae-mode2{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:rgba(238,242,248,.05);box-shadow:inset 0 0 0 1px rgba(238,242,248,.1);flex:0 0 auto}
+#where .ae-mode2 .th{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#F3F6FB;box-shadow:0 6px 16px -6px rgba(0,0,0,.6);transition:transform .55s var(--expo)}
+#where .ae-mode2[data-m="after"] .th{transform:translateX(100%)}
+#where .ae-mode2 button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:rgba(238,242,248,.62);font:600 13px/1 var(--hb);cursor:pointer;white-space:nowrap;transition:color .35s}
+#where .ae-mode2 button[aria-pressed="true"]{color:#0B0D12}
+#where .ae-mode2 button:focus-visible{outline:2px solid #8AB4F8;outline-offset:2px}
+#where .ae-mode2 .d{width:7px;height:7px;border-radius:50%}
+#where .ae-mode2 .d.r{background:#EA4335;box-shadow:0 0 0 3px rgba(234,67,53,.18)}
+#where .ae-mode2 .d.g{background:#34A853;box-shadow:0 0 0 3px rgba(52,168,83,.2)}
+#where .ae-mode2.is-nudge{animation:aeNudge 1.6s var(--ease) infinite}
+#where .ae-mode2.is-nudge button:last-of-type{color:#fff}
+@keyframes aeNudge{0%,100%{box-shadow:inset 0 0 0 1px rgba(238,242,248,.1),0 0 0 0 rgba(52,168,83,.45)}50%{box-shadow:inset 0 0 0 1px rgba(52,168,83,.6),0 0 0 8px rgba(52,168,83,0)}}
+
+/* competitors in the 'before' answer: names hidden */
+#where .ae-txt .ae-cmp{white-space:nowrap}
+#where .ae-txt .ae-cmp>.w{display:inline-flex;align-items:baseline;gap:7px;padding:0 8px 0 6px;border-radius:8px;background:rgba(238,242,248,.06);box-shadow:inset 0 0 0 1px rgba(238,242,248,.1)}
+#where .ae-blur{filter:blur(6px);opacity:.85;user-select:none;color:#fff}
+#where .ae-txt .ae-cmp em{font:500 10px/1 var(--hm,var(--mono));font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:rgba(238,242,248,.5)}
+#where.is-before .ae-txt{color:rgba(230,234,242,.86)}
+
+/* 'not named' note */
+#where .ae-miss{display:flex;gap:11px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border-radius:14px;background:rgba(234,67,53,.08);box-shadow:inset 0 0 0 1px rgba(234,67,53,.28);font:400 13.5px/1.5 var(--hb);color:rgba(238,242,248,.72)}
+#where .ae-miss b{font-weight:600;color:#FFB4AB}
+#where .ae-miss .x,#where .ae-gap .x{display:grid;place-items:center;flex:0 0 20px;height:20px;border-radius:50%;background:#EA4335;color:#fff;margin-top:1px}
+
+/* the businesses the answer names */
+#where .ae-pks{margin-top:18px}
+#where .ae-pks .ae-cap span{color:#81C995}
+#where.is-before .ae-pks .ae-cap span{color:#F28B82}
+#where .ae-pks ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#where .ae-pks li{position:relative;display:flex;flex-direction:column;gap:7px;min-width:0;padding:12px 13px 13px;border-radius:14px;background:rgba(238,242,248,.035);box-shadow:inset 0 0 0 1px rgba(238,242,248,.08)}
+#where .ae-pks .rk{position:absolute;top:10px;right:11px;font:500 10.5px/1 var(--hm,var(--mono));color:rgba(238,242,248,.35)}
+#where .ae-pks .nm{display:flex;flex-direction:column;gap:5px;min-width:0;padding-right:16px}
+#where .ae-pks .nm b{font:600 14px/1.2 var(--hb);color:#F3F6FB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#where .ae-pks .nm em{align-self:flex-start;padding:3px 6px;border-radius:5px;font:600 9px/1 var(--hm,var(--mono));font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:rgba(238,242,248,.5);background:rgba(238,242,248,.06)}
+#where .ae-pks .nm em.y{color:#0B0D12;background:#34A853}
+#where .ae-pks .nm em.n{color:#fff;background:#EA4335}
+#where .ae-pks .rt{display:flex;align-items:center;gap:5px;font:600 13px/1 var(--hb);color:#F3F6FB}
+#where .ae-pks .rt .st{color:#FBBC05}
+#where .ae-pks .rt i{font-style:normal;font-weight:400;font-size:12px;color:rgba(238,242,248,.45)}
+#where .ae-pks .tg{display:flex;flex-wrap:wrap;gap:4px}
+#where .ae-pks .tg span{padding:4px 7px;border-radius:6px;font:500 11px/1 var(--hb);color:rgba(238,242,248,.7);background:rgba(238,242,248,.06)}
+#where .ae-pks li.you{background:linear-gradient(180deg,rgba(52,168,83,.14),rgba(52,168,83,.05));box-shadow:inset 0 0 0 1px rgba(52,168,83,.55),0 16px 34px -22px rgba(52,168,83,.8)}
+#where .ae-pks li.you .tg span{color:#CEEAD6;background:rgba(52,168,83,.16)}
+#where .ae-pks li.ghost{background:transparent;box-shadow:inset 0 0 0 1px rgba(234,67,53,.4);background-image:repeating-linear-gradient(135deg,rgba(234,67,53,.06) 0 8px,transparent 8px 16px)}
+#where .ae-pks li.ghost .nm b{color:rgba(238,242,248,.55);text-decoration:line-through;text-decoration-color:rgba(234,67,53,.7)}
+#where .ae-pks .gh{font:400 12px/1.4 var(--hb);color:rgba(238,242,248,.55)}
+
+/* stats per mode */
+#where .ae-ap b.bad{color:#F28B82}
+#where .ae-ap b.good{color:#81C995}
+#where.is-before .ae-ap b{font-size:clamp(18px,1.6vw,23px)}
+
+/* actions */
+#where .ae-acts .ae-flip{margin-left:auto;color:#F3F6FB;background:rgba(238,242,248,.06)}
+#where .ae-acts .ae-flip:hover{background:rgba(238,242,248,.11)}
+
+/* right panel, before mode */
+#where .ae-cap.red{color:#F28B82}
+#where .ae-why{margin:-4px 0 12px;font:400 13px/1.5 var(--hb);color:rgba(238,242,248,.55)}
+#where .ae-gaps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#where .ae-gap{padding:13px 14px;border-radius:14px;background:rgba(238,242,248,.03);box-shadow:inset 0 0 0 1px rgba(238,242,248,.08)}
+#where .ae-gap p{display:flex;gap:10px;align-items:flex-start;margin:0}
+#where .ae-gap .g{font:600 13.5px/1.4 var(--hb);color:#F3F6FB}
+#where .ae-gap .f{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(238,242,248,.1);font:400 13px/1.45 var(--hb);color:rgba(238,242,248,.7)}
+#where .ae-gap .f em{display:block;margin-bottom:3px;font:600 9.5px/1 var(--hm,var(--mono));font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#81C995}
+#where .ae-gap .ok{display:grid;place-items:center;flex:0 0 20px;height:20px;border-radius:50%;background:#34A853;color:#0B0D12;margin-top:1px}
+#where .ae-seeafter{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:12px;height:46px;border:0;border-radius:999px;background:#F3F6FB;color:#0B0D12;font:600 14px/1 var(--hb);cursor:pointer;transition:transform .35s var(--expo),box-shadow .35s}
+#where .ae-seeafter:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(52,168,83,.7)}
+#where .ae-seeafter:focus-visible{outline:2px solid #8AB4F8;outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){#where .ae-mode2.is-nudge{animation:none}}
+@media (max-width:1180px){
+  #where .ae-top{gap:10px}
+  #where .ae-crumb .qq{display:none}
+}
+@media (max-width:760px){
+  #where .ae-top{height:auto;padding:10px 12px;flex-wrap:wrap}
+  #where .ae-crumb{flex:1 1 auto}
+  #where .ae-mode2{flex:1 1 100%}
+  #where .ae-mode2 button{height:36px;padding:0 10px}
+  #where .ae-pks ol{grid-template-columns:1fr;gap:6px}
+  #where .ae-pks li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:10px 12px}
+  #where .ae-pks .rk{display:none}
+  #where .ae-pks .nm{flex-direction:row;align-items:center;gap:8px;padding-right:0}
+  #where .ae-pks .tg{grid-column:1/-1}
+  #where .ae-pks .gh{grid-column:1/-1}
+  #where .ae-acts .ae-flip{margin-left:0}
+  #where .ae-miss{font-size:13px}
+}
+#where .ae-txt .ae-cmp>.w{width:auto!important;vertical-align:baseline}
+#where .ae-txt .ae-blur{display:inline;font-size:.92em}
+
 /* ================= MOBILE + TABLET SCENES (<=1180px). Nothing here applies to desktop. ================= */
 .mbv,.mb-ind{display:none}
 @media (max-width:1180px){
@@ -6773,8 +6868,31 @@ const AI_ENGINES = [['ChatGPT', LOGOS.openai], ['Gemini', LOGOS.geminiIcon], ['P
 const AE_HOW = [
   ['A buyer asks', 'In ChatGPT, Gemini or Perplexity, in their own words.'],
   ['The AI reads sources', 'Your pages, your Business Profile and your reviews.'],
-  ['It names one business', 'The one it can quote with confidence.'],
+  ['It names who it can quote', 'Usually one or two businesses, with sources.'],
 ];
+
+// before / after SEO for each search (sample data, competitor names hidden)
+const AE_X = [
+  { n: 6, noun: 'roofers',
+    picks: [{ you: 1, r: '4.9', c: '212', t: ['Same-day inspections', '15-year warranty'] }, { r: '4.7', c: '164', t: ['Flat roofs'] }, { r: '4.5', c: '98', t: ['Emergency repairs'] }],
+    b: { ap: ['#14', 'Not in top 3', 'Not named'],
+      txt: ['For commercial roofing in Toronto, buyers are usually pointed to ', { k: 0 }, ' and ', { k: 1 }, '. Both explain their inspection process on their own pages, and their reviews mention commercial jobs.'],
+      picks: [{ r: '4.7', c: '164', t: ['Flat roofs', 'Free inspection'] }, { r: '4.5', c: '98', t: ['Emergency repairs'] }],
+      gaps: [['No page says you offer same-day inspections', 'A commercial inspections page, written the way buyers ask'], ['Your 15-year warranty is not written anywhere online', 'A warranty page the AI can quote word for word'], ['18 reviews, none mention commercial work', 'A review request after every commercial job']] } },
+  { n: 9, noun: 'practices',
+    picks: [{ r: '4.9', c: '510', t: ['Same-week visits'] }, { you: 1, r: '4.8', c: '340', t: ['Online booking', 'Saturday hours'] }, { r: '4.6', c: '120', t: ['Implants'] }],
+    b: { ap: ['#22', 'Not in top 3', 'Not named'],
+      txt: ['For a private dentist in London taking new patients, AI answers usually name ', { k: 0 }, ' and ', { k: 1 }, '. Both show new-patient booking and opening hours on their own websites.'],
+      picks: [{ r: '4.9', c: '510', t: ['Same-week visits'] }, { r: '4.6', c: '120', t: ['Implants'] }],
+      gaps: [['No page for new patients or online booking', 'A new-patients page with booking built in'], ['Opening hours are missing from the site', 'Hours on the site and the Business Profile, kept the same'], ['Few reviews mention prices', 'A review request that asks how prices were explained']] } },
+  { n: 7, noun: 'firms',
+    picks: [{ you: 1, r: '4.9', c: '126', t: ['Free consultation', 'Arabic and Hindi'] }, { r: '4.7', c: '88', t: ['Golden visas'] }, { r: '4.6', c: '61', t: ['Family visas'] }],
+    b: { ap: ['#19', 'Not in top 3', 'Not named'],
+      txt: ['For an immigration lawyer in Dubai with a free consultation, AI answers usually point to ', { k: 0 }, ' and ', { k: 1 }, '. Both state the free consultation and their languages on their own pages.'],
+      picks: [{ r: '4.7', c: '88', t: ['Golden visas'] }, { r: '4.6', c: '61', t: ['Family visas'] }],
+      gaps: [['The free consultation is not stated on your site', 'A consultation page that says it is free and how long it lasts'], ['The languages you speak are not listed', 'A languages line on every service page'], ['Few reviews mention fees', 'A review request that asks about fee clarity']] } },
+];
+const AE_XI = () => html`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`;
 
 function AiAnswers({ ready }) {
   const [q, setQ] = useState(0);
@@ -6784,8 +6902,13 @@ function AiAnswers({ ready }) {
   const [copied, setCopied] = useState(false);
   const [touched, setTouched] = useState(false);  // the visitor has picked a phrase or a source
   const [run, setRun] = useState(0);              // bumps to replay the answer (first view, regenerate)
+  const [mode, setMode] = useState('after');      // 'before' | 'after' SEO
+  const [nudge, setNudge] = useState(false);      // the switch glows once the 'before' answer is written
+  const userMode = useRef(false), autoDone = useRef(false);
+  const after = mode === 'after';
+  const choose = (m) => { userMode.current = true; setNudge(false); if (m !== mode) setMode(m); };
   const root = useRef(null), txtRef = useRef(null), srcRef = useRef(null), qtxtRef = useRef(null), statRef = useRef(null);
-  const data = AI_Q[q];
+  const data = AI_Q[q], X = AE_X[q], B = X.b, ap = mode === 'after' ? data.ap : B.ap;
   const thinking = stage < 3;
   const icon = (sh, s) => AI_ICON[sh.src] ? html`<img src=${AI_ICON[sh.src]} alt="" width=${s} height=${s} />` : html`<span class="ae-fav" aria-hidden="true"><${Globe} size=${s - 3} strokeWidth=${2} /></span>`;
   const host = (u) => u.indexOf('/') > 0 && u.indexOf('.') > 0 ? u.split('/')[0] : u;
@@ -6798,7 +6921,7 @@ function AiAnswers({ ready }) {
   // the first time the app comes into view, the answer is written live once
   useEffect(() => {
     const el = root.current && root.current.querySelector('.ae-app'); if (!el || !('IntersectionObserver' in window)) { setCur('0'); return; }
-    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); if (motionOK) setRun(r => r + 1); else setCur('0'); } }, { threshold: 0.35 });
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); if (motionOK) { setMode('before'); setRun(r => r + 1); } else setCur('0'); } }, { threshold: 0.35 });
     io.observe(el); return () => io.disconnect();
   }, []);
 
@@ -6806,13 +6929,13 @@ function AiAnswers({ ready }) {
   const firstQ = useRef(true);
   useLayoutEffect(() => {
     if (firstQ.current) { firstQ.current = false; return; }
-    setCur(null); setSteps(false);
-    if (!motionOK) { setStage(3); setCur('0'); return; }
+    setCur(null); setSteps(false); setNudge(false);
+    if (!motionOK) { setStage(3); if (mode === 'after') setCur('0'); return; }
     const words = txtRef.current ? txtRef.current.querySelectorAll('.w') : [];
-    const cards = srcRef.current ? srcRef.current.querySelectorAll('.ae-sc') : [];
+    const cards = srcRef.current ? srcRef.current.querySelectorAll('.ae-sc, .ae-gap') : [];
     const chars = qtxtRef.current ? qtxtRef.current.querySelectorAll('.ch') : [];
     const stats = statRef.current ? statRef.current.querySelectorAll('b') : [];
-    const extra = root.current ? root.current.querySelectorAll('.ae-res, .ae-acts, .ae-rel') : [];
+    const extra = root.current ? root.current.querySelectorAll('.ae-pks li, .ae-res, .ae-acts, .ae-miss') : [];
     gsap.killTweensOf([...words, ...cards, ...chars, ...stats, ...extra]);
     setStage(0);
     gsap.set(words, { opacity: 0 }); gsap.set(cards, { opacity: 0, x: 18 }); gsap.set(extra, { opacity: 0, y: 10 });
@@ -6823,13 +6946,19 @@ function AiAnswers({ ready }) {
       .fromTo(words, { opacity: 0, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.32, ease: 'power1.out', stagger: per, clearProps: 'filter' }, W0)
       .to(extra, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out', stagger: 0.08, clearProps: 'transform,opacity' }, wEnd)
       .fromTo(stats, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.06 }, wEnd + 0.05);
-    const ts = [setTimeout(() => setStage(1), 500), setTimeout(() => setStage(2), 1150), setTimeout(() => setStage(3), wEnd * 1000), setTimeout(() => setCur('0'), wEnd * 1000 + 150)];
+    const ts = [setTimeout(() => setStage(1), 500), setTimeout(() => setStage(2), 1150), setTimeout(() => setStage(3), wEnd * 1000)];
+    if (mode === 'after') ts.push(setTimeout(() => setCur('0'), wEnd * 1000 + 150));
+    else {
+      ts.push(setTimeout(() => setNudge(true), (wEnd + 0.9) * 1000));
+      // the first time only, and only if the visitor has not touched the switch, the answer moves on to 'after SEO'
+      if (!autoDone.current && !userMode.current) ts.push(setTimeout(() => { autoDone.current = true; if (!userMode.current) setMode('after'); }, (wEnd + 4.2) * 1000));
+    }
     return () => { ts.forEach(clearTimeout); tl.kill(); };
-  }, [q, run]);
+  }, [q, run, mode]);
 
   // copy the answer as plain text
   const onCopy = () => {
-    const t = data.txt.map(s => typeof s === 'string' ? s : s.t).join('');
+    const t = mode === 'after' ? data.txt.map(s => typeof s === 'string' ? s : s.t).join('') : B.txt.map(s => typeof s === 'string' ? s : 'Competitor ' + 'AB'[s.k]).join('');
     const done = () => { setCopied(true); setTimeout(() => setCopied(false), 1600); };
     try { navigator.clipboard.writeText(t).then(done, done); } catch (e) { done(); }
   };
@@ -6879,15 +7008,15 @@ function AiAnswers({ ready }) {
     </div>`;
   };
   const how = stage >= 3 ? 3 : stage;
-  return html`<section class="ae" id="where" aria-labelledby="h-where" ref=${root}>
+  return html`<section class=${'ae is-' + mode} id="where" aria-labelledby="h-where" ref=${root}>
     <div class="ae-wrap">
-      <div class="ae-app" style=${{ '--on': AI_HEX[on] }}>
+      <div class="ae-app" style=${{ '--on': after ? AI_HEX[on] : '#EA4335' }}>
         <div class="ae-glow" aria-hidden="true"></div>
 
         <aside class="ae-side">
           <div class="ae-brand rv"><span class="ae-spark" aria-hidden="true"><${Sparkles} size=${14} strokeWidth=${2.2} /></span><b>AI search</b><span class="tag">Sample answers</span></div>
-          <h2 class="ae-h rv" id="h-where">How AI answers choose <em>which business to name</em></h2>
-          <p class="ae-lede rv">AI answers quote passages from your site, profile and reviews. An SEO strategist plans those passages page by page, in each market’s language. Pick a phrase to see its source.</p>
+          <h2 class="ae-h rv" id="h-where">Will AI name <em>your business?</em></h2>
+          <p class="ae-lede rv">Buyers now ask ChatGPT, Gemini and Google’s AI who to hire. The answer names one or two businesses, and only the ones it can quote from real pages and reviews. Switch between before and after SEO to see the difference.</p>
 
           <div class="ae-how rv">
             <p class="ae-cap">How an AI answer is built</p>
@@ -6915,13 +7044,17 @@ function AiAnswers({ ready }) {
         <div class="ae-main">
           <div class="ae-top">
             <span class="ae-crumb"><span class="ae-spark sm" aria-hidden="true"><${Sparkles} size=${11} strokeWidth=${2.4} /></span><b>Answer engine</b><i aria-hidden="true">/</i><span class="qq">${data.q}</span></span>
-            <span class="ae-live"><span class="src" aria-hidden="true">${[0, 1, 2, 3].map(i => html`<i key=${i} class=${AI_COL[i] + (cur === String(i) ? ' on' : '')}></i>`)}</span>4 sources</span>
+            <div class=${'ae-mode2' + (nudge && !after ? ' is-nudge' : '')} role="group" aria-label="Show the answer before or after SEO" data-m=${mode}>
+              <i class="th" aria-hidden="true"></i>
+              <button type="button" aria-pressed=${!after ? 'true' : 'false'} onClick=${() => choose('before')}><span class="d r" aria-hidden="true"></span>Before SEO</button>
+              <button type="button" aria-pressed=${after ? 'true' : 'false'} onClick=${() => choose('after')}><span class="d g" aria-hidden="true"></span>After SEO</button>
+            </div>
           </div>
 
           <div class="ae-body">
             <div class="ae-conv">
               <div class="ae-msg me">
-                <p class="ae-qt" ref=${qtxtRef} key=${q + '-' + run}>${data.q.split('').map((c, i) => c === ' ' ? ' ' : html`<span class="ch" key=${q + '-' + i}>${c}</span>`)}</p>
+                <p class="ae-qt" ref=${qtxtRef} key=${q + '-' + run + mode}>${data.q.split('').map((c, i) => c === ' ' ? ' ' : html`<span class="ch" key=${q + '-' + i}>${c}</span>`)}</p>
               </div>
 
               <div class="ae-msg bot">
@@ -6936,8 +7069,8 @@ function AiAnswers({ ready }) {
                   </ol></div>
                 </div>
 
-                <blockquote class=${'ae-txt' + (thinking ? ' is-stream' : '')} ref=${txtRef} key=${q + '-' + run}>
-                  ${data.txt.map((seg, i) => typeof seg === 'string'
+                <blockquote class=${'ae-txt' + (thinking ? ' is-stream' : '')} ref=${txtRef} key=${q + '-' + run + mode}>
+                  ${!after ? B.txt.map((seg, i) => typeof seg === 'string' ? html`<span key=${'b' + i}>${W(seg)}</span>` : html`<span class="ae-cmp" key=${'k' + i}><span class="w"><span class="ae-blur" aria-hidden="true">Hidden Name Co.</span><span class="vh">a competitor</span><em>Competitor ${'AB'[seg.k]}</em></span></span>`) : data.txt.map((seg, i) => typeof seg === 'string'
                     ? html`<span key=${'s' + i}>${W(seg)}</span>`
                     : html`<span class="nw" key=${'c' + seg.c}><span role="button" tabIndex="0" class=${'cl ' + AI_COL[seg.c] + (cur === String(seg.c) ? ' on' : '')} aria-pressed=${cur === String(seg.c) ? 'true' : 'false'} aria-label=${seg.t + ', source ' + (seg.c + 1) + ': ' + data.sh[seg.c].src}
                         onClick=${() => onPhraseClick(String(seg.c))} onPointerEnter=${(e) => { if (hoverOK && e.pointerType === 'mouse' && !thinking) pick(String(seg.c)); }}
@@ -6946,32 +7079,49 @@ function AiAnswers({ ready }) {
                   ${thinking && stage === 2 ? html`<i class="ae-cur" aria-hidden="true"></i>` : null}
                 </blockquote>
 
-                <p class=${'ae-hint' + (!thinking && !touched ? ' is-on' : '')}><span class="dot" aria-hidden="true"></span>${hoverOK ? 'Point at' : 'Tap'} a highlighted phrase to see where the AI found it</p>
+                ${after
+                  ? html`<p class=${'ae-hint' + (!thinking && !touched ? ' is-on' : '')}><span class="dot" aria-hidden="true"></span>${hoverOK ? 'Point at' : 'Tap'} a highlighted phrase to see where the AI found it</p>`
+                  : html`<p class="ae-miss"><span class="x" aria-hidden="true"><${AE_XI} /></span><span><b>Your business is not in this answer.</b> Buyers who ask this today never hear your name.</span></p>`}
+
+                <div class="ae-pks">
+                  <p class="ae-cap"><${Star} size=${12} strokeWidth=${2.2} />The businesses this answer names<span>${after ? 'You are in it' : 'You are missing'}</span></p>
+                  <ol key=${'pk' + q + mode}>
+                    ${(after ? X.picks : [...B.picks, { ghost: 1 }]).map((p, i) => html`<li key=${i} class=${p.you ? 'you' : p.ghost ? 'ghost' : ''}>
+                      <span class="rk">${p.ghost ? '–' : i + 1}</span>
+                      <span class="nm">${p.you ? html`<b>${brand}</b><em class="y">You</em>` : p.ghost ? html`<b>${brand}</b><em class="n">Not named</em>` : html`<b class="ae-blur" aria-label="Competitor, name hidden">Hidden Name Co.</b><em>Competitor</em>`}</span>
+                      ${p.ghost ? html`<span class="gh">Nothing on your site for the AI to quote</span>` : html`<span class="rt"><span class="st" aria-hidden="true">★</span>${p.r}<i>${p.c} reviews</i></span><span class="tg">${p.t.map(x => html`<span key=${x}>${x}</span>`)}</span>`}
+                    </li>`)}
+                  </ol>
+                </div>
 
                 <div class="ae-res" aria-label="Where this business appears for the search">
-                  <p class="ae-cap"><${MapPin} size=${12} strokeWidth=${2.2} />Where this business shows up<span>Sample</span></p>
+                  <p class="ae-cap"><${MapPin} size=${12} strokeWidth=${2.2} />Where this business shows up<span>${after ? 'After SEO' : 'Before SEO'}</span></p>
                   <ul class="ae-ap" ref=${statRef}>
-                    <li><span><img src=${LOGOS.googleG} alt="" width="12" height="12" />Google results</span><b key=${q + 'a'}>${data.ap[0]}</b></li>
-                    <li><span><img src=${LOGOS.mapsIcon} alt="" width="12" height="12" />Maps pack</span><b key=${q + 'b'}>${data.ap[1]}</b></li>
-                    <li><span><${Sparkles} size=${12} strokeWidth=${2.2} />AI answer</span><b key=${q + 'c'}>${data.ap[2]}</b></li>
+                    <li><span><img src=${LOGOS.googleG} alt="" width="12" height="12" />Google results</span><b key=${q + mode + 'a'} class=${after ? '' : 'bad'}>${ap[0]}</b></li>
+                    <li><span><img src=${LOGOS.mapsIcon} alt="" width="12" height="12" />Maps pack</span><b key=${q + mode + 'b'} class=${after ? '' : 'bad'}>${ap[1]}</b></li>
+                    <li><span><${Sparkles} size=${12} strokeWidth=${2.2} />AI answer</span><b key=${q + mode + 'c'} class=${after ? 'good' : 'bad'}>${ap[2]}</b></li>
                   </ul>
                 </div>
 
                 <div class="ae-acts">
                   <button type="button" onClick=${onCopy} aria-label="Copy the answer">${copied ? html`<${Check} size=${14} strokeWidth=${2.2} />Copied` : html`<${Copy} size=${14} strokeWidth=${2} />Copy`}</button>
                   <button type="button" onClick=${() => setRun(r => r + 1)} disabled=${thinking} aria-label="Write the answer again"><${RotateCcw} size=${14} strokeWidth=${2} />Regenerate</button>
-                  <span class="meta">Sample answer · 4 sources</span>
+                  <button type="button" class="ae-flip" onClick=${() => choose(after ? 'before' : 'after')}>${after ? html`<${ArrowLeft} size=${14} strokeWidth=${2} />See it before SEO` : html`See it after SEO<${ArrowRight} size=${14} strokeWidth=${2} />`}</button>
                 </div>
 
-                <div class="ae-rel">
-                  <p class="ae-cap"><${ListChecks} size=${12} strokeWidth=${2.2} />Related</p>
-                  <ul>${others.map(i => html`<li key=${i}><button type="button" onClick=${() => setQ(i)}><span>${AI_Q[i].q}</span><span class="pl" aria-hidden="true">+</span></button></li>`)}</ul>
-                </div>
               </div>
             </div>
 
-            <div class=${'ae-srcs' + (cur != null ? ' has-on' : '')} ref=${srcRef} aria-live="polite">
-              <p class="ae-cap">Where the AI found it<span>${cur != null ? (+cur + 1) + ' of 4' : '4 sources'}</span></p>
+            <div class=${'ae-srcs' + (cur != null && after ? ' has-on' : '') + (after ? '' : ' is-before')} ref=${srcRef} aria-live="polite">
+              ${!after ? html`
+              <p class="ae-cap red">Why the AI skipped you<span>3 gaps</span></p>
+              <p class="ae-why">The AI only names what it can quote. This is what it could not find, and what the SEO plan adds.</p>
+              <ul class="ae-gaps">${B.gaps.map(([g, f], i) => html`<li key=${q + 'g' + i} class="ae-gap">
+                <p class="g"><span class="x" aria-hidden="true"><${AE_XI} /></span>${g}</p>
+                <p class="f"><span class="ok" aria-hidden="true"><${Check} size=${11} strokeWidth=${3} /></span><span><em>Fix</em>${f}</span></p>
+              </li>`)}</ul>
+              <button type="button" class="ae-seeafter" onClick=${() => choose('after')}>See the answer after these fixes<${ArrowRight} size=${15} strokeWidth=${2.2} /></button>` : html`
+              <p class="ae-cap">Why the AI named you<span>${cur != null ? (+cur + 1) + ' of 4' : '4 sources'}</span></p>
               ${data.sh.map((sh, i) => {
                 const n = String(i), o = cur === n;
                 return html`<article key=${q + '-' + i} class=${'ae-sc ' + AI_COL[i] + (o ? ' on' : '')} data-s=${n} onClick=${() => onSheetClick(n)} tabIndex="0" aria-expanded=${o ? 'true' : 'false'} onKeyDown=${(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSheetClick(n); } }}>
@@ -6979,7 +7129,7 @@ function AiAnswers({ ready }) {
                   <p class="sn">${sh.review ? html`<span class="st" aria-hidden="true">★★★★★ </span>` : null}${sh.mark}</p>
                   <div class="ae-q"><div>${preview(sh)}<footer>${sh.foot}<span>Quoted as phrase ${i + 1}</span></footer></div></div>
                 </article>`;
-              })}
+              })}`}
             </div>
           </div>
 
@@ -9638,7 +9788,7 @@ createRoot(document.getElementById('root')).render(html`<${App} />`);
 (function(){
   var MQ = matchMedia('(max-width: 1180px)'), RM = matchMedia('(prefers-reduced-motion: reduce)');
   var CFG = {
-    where:     { label: 'AI search views', at: '.ae-top', views: [['The answer', ['.ae-srcs', '.ae-res']], ['Its sources', ['.ae-conv', '.ae-compose']], ['Where you show up', ['.ae-msg.me', '.ae-steps', '.ae-txt', '.ae-acts', '.ae-srcs']]] },
+    where:     { label: 'AI search views', at: '.ae-top', views: [['The answer', ['.ae-srcs', '.ae-res', '.ae-pks']], ['Why', ['.ae-conv', '.ae-compose']], ['Who gets named', ['.ae-msg.me', '.ae-steps', '.ae-txt', '.ae-acts', '.ae-srcs', '.ae-hint', '.ae-miss']]] },
     services:  { label: 'Service groups', at: '.sv-head', views: [['Plan', ['.sv-row.red', '.sv-row.green']], ['Rank', ['.sv-row.blue', '.sv-row.green']], ['Prove', ['.sv-row.blue', '.sv-row.red']]] },
     scan:      { label: 'Scan views', at: '.sc-head', views: [['Run the scan', ['.bres']], ['Read the result', ['.sbar', '.bmap']]] },
     industries:{ label: 'Industry views', at: '.in-left', views: [['What buyers search', ['.in-moves']], ['Where we start', ['.in-dev']]] },
