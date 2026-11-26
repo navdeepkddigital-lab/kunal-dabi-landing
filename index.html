@@ -5335,6 +5335,185 @@ header .kd-rule em{display:none}
   #where .ae-compose small{font-size:11px}
 }
 
+/* ===================== v54: realistic answer-engine details ===================== */
+#where .ae-hist .ae-cap span{letter-spacing:.12em}
+#where .ae-hist button .t{display:flex;flex-direction:column;gap:3px}
+#where .ae-hist button .t small{font:400 11.5px/1.2 var(--hb);color:rgba(238,242,248,.38);text-transform:capitalize}
+#where .ae-hist button.is-on .t small{color:rgba(238,242,248,.55)}
+#where .ae-crumb{display:inline-flex;align-items:center;gap:9px;min-width:0;font:500 13px/1 var(--hb);color:rgba(238,242,248,.5)}
+#where .ae-crumb b{font-weight:600;color:#EEF2F8;white-space:nowrap}
+#where .ae-crumb i{font-style:normal;color:rgba(238,242,248,.25)}
+#where .ae-crumb .qq{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#where .ae-msg.bot{display:block}
+#where .ae-conv{gap:18px;padding-top:30px}
+#where .ae-msg.me{justify-content:flex-start}
+#where .ae-qt{margin:0;font:500 clamp(24px,2vw,30px)/1.2 var(--hb);letter-spacing:-.03em;color:#fff;text-transform:none}
+#where .ae-qt::first-letter{text-transform:uppercase}
+
+/* steps */
+#where .ae-steps{margin:0 0 18px;border-radius:14px;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+#where .ae-steps.is-run,#where .ae-steps.is-open{background:rgba(238,242,248,.035);box-shadow:inset 0 0 0 1px rgba(238,242,248,.07)}
+#where .ae-sh{display:flex;align-items:center;gap:11px;width:100%;padding:8px 10px 8px 8px;border:0;border-radius:14px;background:transparent;color:rgba(238,242,248,.72);font:500 13.5px/1 var(--hb);text-align:left;cursor:pointer}
+#where .ae-sh:disabled{cursor:default}
+#where .ae-sh:not(:disabled):hover{background:rgba(238,242,248,.04)}
+#where .ae-sh:focus-visible{outline:2px solid #8AB4F8;outline-offset:2px}
+#where .ae-sh .ae-orb{width:24px;height:24px;flex:0 0 24px}
+#where .ae-sh .ae-orb::after{inset:8px}
+#where .ae-steps:not(.is-run) .ae-orb{animation-duration:14s}
+#where .ae-sh .lbl{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+#where .ae-sh .lbl em{font:400 11px/1 var(--hm,var(--mono));font-style:normal;color:rgba(238,242,248,.38)}
+#where .ae-sh .chev{margin-left:auto;color:rgba(238,242,248,.4);transition:transform .4s var(--expo)}
+#where .ae-steps.is-open .chev{transform:rotate(180deg)}
+#where .favs{display:inline-flex}
+#where .favs>span{display:grid;place-items:center;width:20px;height:20px;margin-left:-5px;border-radius:50%;background:#1A1F2B;box-shadow:0 0 0 2px #0D1018}
+#where .favs>span:first-child{margin-left:0}
+#where .favs img,#where .favs .ae-fav{width:12px;height:12px}
+#where .ae-fav{display:inline-grid;place-items:center;color:rgba(238,242,248,.7)}
+#where .ae-sl{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--expo)}
+#where .ae-steps.is-run .ae-sl,#where .ae-steps.is-open .ae-sl{grid-template-rows:1fr}
+#where .ae-sl>ol{overflow:hidden;list-style:none;margin:0;padding:0 14px 0 20px}
+#where .ae-steps.is-run .ae-sl>ol,#where .ae-steps.is-open .ae-sl>ol{padding-bottom:12px}
+#where .ae-sl li{position:relative;display:flex;align-items:center;gap:12px;padding:6px 0;font:400 13px/1.3 var(--hb);color:rgba(238,242,248,.35);transition:color .4s}
+#where .ae-sl li b{font-weight:500;color:inherit}
+#where .ae-sl li .favs{margin-left:4px}
+#where .ae-sl li::before{content:"";position:absolute;left:6px;top:-6px;height:12px;width:1px;background:rgba(238,242,248,.12)}
+#where .ae-sl li:first-child::before{display:none}
+#where .ae-sl .dot{display:grid;place-items:center;flex:0 0 13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(238,242,248,.2);color:#0B0D12;transition:background .3s,box-shadow .3s}
+#where .ae-sl li.now{color:#EEF2F8}
+#where .ae-sl li.now .dot{box-shadow:inset 0 0 0 1.5px var(--on);animation:aePulse 1s ease-in-out infinite}
+#where .ae-sl li.ok{color:rgba(238,242,248,.7)}
+#where .ae-sl li.ok .dot{background:#34A853;box-shadow:none}
+@keyframes aePulse{50%{box-shadow:inset 0 0 0 1.5px var(--on),0 0 0 4px color-mix(in srgb,var(--on) 22%,transparent)}}
+
+/* streaming cursor + citation chips */
+#where .ae-cur{display:inline-block;width:9px;height:1.05em;margin-left:3px;vertical-align:-.15em;border-radius:2px;background:#EEF2F8;animation:aeBlink .8s steps(1) infinite}
+#where .ae-txt .cl{background-size:100% 1px}
+#where .ae-txt .cl .cit{display:inline-flex;align-items:center;gap:4px;height:20px;margin-left:6px;padding:0 7px 0 5px;border-radius:999px;vertical-align:.12em;background:rgba(238,242,248,.09);box-shadow:inset 0 0 0 1px rgba(238,242,248,.06);transition:background .3s,box-shadow .3s,opacity .5s var(--expo),transform .5s var(--expo)}
+#where .ae-txt .cl .cit img,#where .ae-txt .cl .cit .ae-fav{width:11px;height:11px}
+#where .ae-txt .cl .cit b{font:600 10.5px/1 var(--hm,var(--mono));color:rgba(238,242,248,.8)}
+#where .ae-txt .cl.on .cit{background:var(--c);box-shadow:none}
+#where .ae-txt .cl.on .cit b{color:#0B0D12}
+#where .ae-txt .cl.on .cit .ae-fav{color:#0B0D12}
+#where .ae-txt.is-stream .cl .cit{opacity:0;transform:scale(.5)}
+#where .ae-txt .w{white-space:nowrap}
+
+/* results + related + meta */
+#where .ae-res{margin-top:22px}
+#where .ae-ap span{display:inline-flex;align-items:center;gap:6px}
+#where .ae-ap span img{width:12px;height:12px}
+#where .ae-acts{align-items:center}
+#where .ae-acts button:disabled{opacity:.35;cursor:default}
+#where .ae-acts .meta{margin-left:auto;font:400 10.5px/1 var(--hm,var(--mono));letter-spacing:.08em;color:rgba(238,242,248,.32)}
+#where .ae-rel{margin-top:18px;padding-top:16px;border-top:1px solid rgba(238,242,248,.07)}
+#where .ae-rel ul{list-style:none;margin:0;padding:0}
+#where .ae-rel li+li{border-top:1px solid rgba(238,242,248,.06)}
+#where .ae-rel button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 2px;border:0;background:transparent;color:rgba(238,242,248,.78);font:500 14.5px/1.3 var(--hb);text-align:left;cursor:pointer;transition:color .3s}
+#where .ae-rel button span:first-child::first-letter{text-transform:uppercase}
+#where .ae-rel .pl{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font:400 16px/1 var(--hb);color:var(--on);transition:transform .4s var(--expo),background .3s}
+#where .ae-rel button:hover{color:#fff}
+#where .ae-rel button:hover .pl{transform:rotate(90deg);background:rgba(238,242,248,.06)}
+#where .ae-rel button:focus-visible{outline:2px solid #8AB4F8;outline-offset:2px}
+
+/* sources: favicon, title, host, snippet */
+#where .ae-sc{padding:13px 14px}
+#where .ae-sc header{padding:0;gap:10px;align-items:center}
+#where .ae-sc header>img,#where .ae-sc header>.ae-fav{flex:0 0 16px;width:16px;height:16px}
+#where .ae-sc header .h{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+#where .ae-sc header .h span{font:600 13px/1.2 var(--hb);color:rgba(238,242,248,.86)}
+#where .ae-sc header .h em{margin:0;font:400 10.5px/1.2 var(--hm,var(--mono));font-style:normal;color:rgba(238,242,248,.38);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#where .ae-sc header b{margin-left:auto}
+#where .ae-sc .sn{margin:10px 0 0;font:400 13px/1.5 var(--hb);color:rgba(238,242,248,.55);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .3s}
+#where .ae-sc .sn mark{background:none;color:inherit;padding:0}
+#where .ae-sc .sn .st{color:#FBBC05;letter-spacing:.08em;font-size:11px}
+#where .ae-sc.on .sn{-webkit-line-clamp:unset;color:#fff;font-size:14px}
+#where .ae-sc.on .sn mark{background:linear-gradient(color-mix(in srgb,var(--c) 32%,transparent),color-mix(in srgb,var(--c) 32%,transparent)) no-repeat 0 100%/100% 42%}
+#where .ae-sc .ae-q>div{padding:0}
+#where .ae-sc footer{margin:12px 0 0;flex-wrap:wrap}
+#where .ae-sc footer em{font-style:normal;text-transform:none;letter-spacing:.02em;color:rgba(238,242,248,.35);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#where .ae-mode{flex:0 0 auto;padding:7px 11px;border-radius:999px;font:500 11.5px/1 var(--hb);color:rgba(238,242,248,.75);background:rgba(238,242,248,.06);box-shadow:inset 0 0 0 1px rgba(238,242,248,.1)}
+
+@media (prefers-reduced-motion:reduce){#where .ae-cur,#where .ae-sl li.now .dot{animation:none}}
+@media (max-width:1180px){#where .ae-hist button .t small{display:none}}
+@media (max-width:760px){
+  #where .ae-crumb b,#where .ae-crumb i{display:none}
+  #where .ae-qt{font-size:22px}
+  #where .ae-mode{display:none}
+  #where .ae-acts .meta{display:none}
+  #where .ae-sl>ol{padding-left:16px}
+  #where .ae-sh .lbl em{display:none}
+  #where .ae-rel{display:none}
+  #where .ae-sc .sn{-webkit-line-clamp:1}
+}
+@media (max-width:760px){#where .ae-crumb b{display:inline}#where .ae-crumb .qq{display:none}}
+
+/* ===== v55: intent guide, phrase hint, real-looking source previews ===== */
+#where .ae-how ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;position:relative}
+#where .ae-how ol::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:1px;background:rgba(238,242,248,.1)}
+#where .ae-how li{position:relative;display:grid;grid-template-columns:23px minmax(0,1fr);gap:12px;align-items:start;padding:7px 0;opacity:.55;transition:opacity .5s var(--ease)}
+#where .ae-how li .n{position:relative;z-index:1;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font:600 10.5px/1 var(--hm,var(--mono));color:rgba(238,242,248,.7);background:#10131C;box-shadow:inset 0 0 0 1px rgba(238,242,248,.16);transition:background .5s var(--ease),color .5s,box-shadow .5s}
+#where .ae-how li .tx{display:flex;flex-direction:column;gap:3px;padding-top:3px}
+#where .ae-how li b{font:600 13.5px/1.2 var(--hb);color:#EEF2F8}
+#where .ae-how li .tx>span{font:400 12.5px/1.45 var(--hb);color:rgba(238,242,248,.5)}
+#where .ae-how li.now{opacity:1}
+#where .ae-how li.now .n{color:#0B0D12;background:var(--on);box-shadow:0 0 0 4px color-mix(in srgb,var(--on) 22%,transparent)}
+#where .ae-how li.ok{opacity:.95}
+#where .ae-how li.ok .n{color:#0B0D12;background:#34A853;box-shadow:none}
+
+#where .ae-hint{display:flex;align-items:center;gap:9px;height:0;margin:0;overflow:hidden;opacity:0;font:500 12.5px/1 var(--hb);color:rgba(238,242,248,.62);transition:opacity .5s var(--ease),height .5s var(--expo),margin .5s var(--expo)}
+#where .ae-hint.is-on{height:18px;margin:14px 0 2px;opacity:1}
+#where .ae-hint .dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--on)}
+#where .ae-hint .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--on);opacity:.6;animation:aePing 1.6s var(--ease) infinite}
+@keyframes aePing{from{transform:scale(.5);opacity:.8}to{transform:scale(1.5);opacity:0}}
+
+/* an opened source shows what the AI actually read */
+#where .ae-sc.on .sn{display:none}
+#where .pv{margin-top:12px;border-radius:12px;overflow:hidden;background:#F7F8FA;color:#202124;box-shadow:0 14px 30px -18px rgba(0,0,0,.8)}
+#where .pv mark{color:#202124;background:linear-gradient(color-mix(in srgb,var(--c) 34%,transparent),color-mix(in srgb,var(--c) 34%,transparent)) no-repeat 0 100%/100% 45%;padding:0 1px;border-radius:2px}
+#where .pv p{margin:0;font:400 13px/1.5 var(--hb);color:#3C4043}
+#where .pv-st{color:#FBBC05;font-size:11px;letter-spacing:.06em}
+/* Business Profile: a Maps listing */
+#where .pv-map{position:relative;height:62px;background:#E8EEF4;background-image:linear-gradient(0deg,transparent 47%,#fff 47% 53%,transparent 53%),linear-gradient(90deg,transparent 30%,#fff 30% 34%,transparent 34% 72%,#FCE8B2 72% 76%,transparent 76%)}
+#where .pv-map .r1{position:absolute;left:8%;top:18%;width:22%;height:24%;border-radius:4px;background:#D4E8D1}
+#where .pv-map .r2{position:absolute;right:6%;bottom:14%;width:18%;height:26%;border-radius:4px;background:#D2E3FC}
+#where .pv-map .pv-pin{position:absolute;left:52%;top:10px;width:18px;height:18px;margin-left:-9px;border-radius:50% 50% 50% 0;background:#EA4335;transform:rotate(-45deg);box-shadow:0 4px 8px -2px rgba(0,0,0,.35)}
+#where .pv-map .pv-pin::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+#where .pv-in{display:flex;flex-direction:column;gap:5px;padding:11px 12px 12px}
+#where .pv-name{font:600 14.5px/1.2 var(--hb);color:#202124}
+#where .pv-sub{display:flex;align-items:center;gap:6px;font:400 11.5px/1 var(--hb);color:#5F6368}
+#where .pv-btns{display:flex;gap:6px;margin-top:5px}
+#where .pv-btns i{font:500 11px/1 var(--hb);font-style:normal;color:#1A73E8;padding:6px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px #DADCE0;background:#fff}
+/* website: the page in a browser */
+#where .pv-bar{display:flex;align-items:center;gap:4px;padding:7px 9px;background:#E9ECF1;border-bottom:1px solid #DADCE0}
+#where .pv-bar i{width:6px;height:6px;border-radius:50%;background:#C4C8CF}
+#where .pv-bar span{flex:1;min-width:0;margin-left:6px;padding:3px 8px;border-radius:999px;background:#fff;font:400 10px/1.2 var(--hm,var(--mono));color:#5F6368;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#where .pv-page{display:flex;flex-direction:column;gap:7px;padding:12px 12px 14px;background:#fff}
+#where .pv-page>i{display:block;height:6px;border-radius:3px;background:#E8EAED}
+#where .pv-page>i.hd{width:46%!important;height:9px;background:#C9CDD3;margin-bottom:3px}
+#where .pv-page p{padding:2px 0}
+/* review: a Google review card */
+#where .pv-rev{padding:12px;background:#fff}
+#where .pv-who{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+#where .pv-who .av{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#7B61FF;color:#fff;font:600 12px/1 var(--hb)}
+#where .pv-who>span:not(.av){display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+#where .pv-who b{font:600 12.5px/1.2 var(--hb);color:#202124}
+#where .ae-sc footer span{white-space:nowrap}
+
+@media (max-width:1180px){
+  #where .ae-how ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  #where .ae-how ol::before{display:none}
+  #where .ae-how li{grid-template-columns:1fr;gap:8px}
+}
+@media (max-width:760px){
+  #where .ae-how .ae-cap{margin-bottom:8px}
+  #where .ae-how ol{gap:6px}
+  #where .ae-how li{padding:0;gap:6px}
+  #where .ae-how li .tx>span{display:none}
+  #where .ae-how li b{font-size:12px;line-height:1.25}
+  #where .ae-lede{display:none}
+  #where .pv-btns{display:none}
+}
+@media (prefers-reduced-motion:reduce){#where .ae-hint .dot::after{animation:none}}
+
 /* ================= MOBILE + TABLET SCENES (<=1180px). Nothing here applies to desktop. ================= */
 .mbv,.mb-ind{display:none}
 @media (max-width:1180px){
@@ -6591,55 +6770,66 @@ window.KD = window.KD || {};
 const AI_HEX = { blue: '#4285F4', red: '#EA4335', yellow: '#FBBC05', green: '#34A853' };
 const AI_ENGINES = [['ChatGPT', LOGOS.openai], ['Gemini', LOGOS.geminiIcon], ['Perplexity', LOGOS.perplexityIcon], ['Copilot', LOGOS.copilot]];
 
+const AE_HOW = [
+  ['A buyer asks', 'In ChatGPT, Gemini or Perplexity, in their own words.'],
+  ['The AI reads sources', 'Your pages, your Business Profile and your reviews.'],
+  ['It names one business', 'The one it can quote with confidence.'],
+];
+
 function AiAnswers({ ready }) {
   const [q, setQ] = useState(0);
   const [cur, setCur] = useState(null);           // open source: '0'..'3' or null
-  const [thinking, setThinking] = useState(false);
+  const [stage, setStage] = useState(3);          // 0 searching, 1 reading, 2 writing, 3 done
+  const [steps, setSteps] = useState(false);      // the finished step list, opened by the user
   const [copied, setCopied] = useState(false);
-  const [run, setRun] = useState(0);              // bumps on "regenerate" to replay the answer
-  const root = useRef(null), txtRef = useRef(null), srcRef = useRef(null), qtxtRef = useRef(null), statRef = useRef(null), convRef = useRef(null);
+  const [touched, setTouched] = useState(false);  // the visitor has picked a phrase or a source
+  const [run, setRun] = useState(0);              // bumps to replay the answer (first view, regenerate)
+  const root = useRef(null), txtRef = useRef(null), srcRef = useRef(null), qtxtRef = useRef(null), statRef = useRef(null);
   const data = AI_Q[q];
+  const thinking = stage < 3;
+  const icon = (sh, s) => AI_ICON[sh.src] ? html`<img src=${AI_ICON[sh.src]} alt="" width=${s} height=${s} />` : html`<span class="ae-fav" aria-hidden="true"><${Globe} size=${s - 3} strokeWidth=${2} /></span>`;
+  const host = (u) => u.indexOf('/') > 0 && u.indexOf('.') > 0 ? u.split('/')[0] : u;
 
   // a phrase or a source picks its source; with a mouse, hovering a phrase already opened it, so a click keeps it open
-  const pick = (n) => setCur(n);
-  const onPhraseClick = (n) => { if (cur === n && !hoverOK) setCur(null); else setCur(n); };
-  const onSheetClick = (n) => setCur(cur === n ? null : n);
+  const pick = (n) => { setCur(n); setTouched(true); };
+  const onPhraseClick = (n) => { setTouched(true); if (cur === n && !hoverOK) setCur(null); else setCur(n); };
+  const onSheetClick = (n) => { setTouched(true); setCur(cur === n ? null : n); };
 
-  // first time the app is half in view, open source 1
+  // the first time the app comes into view, the answer is written live once
   useEffect(() => {
-    const el = root.current && root.current.querySelector('.ae-app'); if (!el || !('IntersectionObserver' in window)) return;
-    let done = false;
-    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting && !done) { done = true; setTimeout(() => setCur(c => c == null ? '0' : c), motionOK ? 500 : 0); io.disconnect(); } }, { threshold: 0.4 });
+    const el = root.current && root.current.querySelector('.ae-app'); if (!el || !('IntersectionObserver' in window)) { setCur('0'); return; }
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); if (motionOK) setRun(r => r + 1); else setCur('0'); } }, { threshold: 0.35 });
     io.observe(el); return () => io.disconnect();
   }, []);
 
-  // query switch (or regenerate): the question is typed, the answer streams in word by word, the sources are dealt, then source 1 opens
+  // query switch, first view or regenerate: the question is typed, the engine searches, reads, then writes word by word
   const firstQ = useRef(true);
   useLayoutEffect(() => {
     if (firstQ.current) { firstQ.current = false; return; }
-    setCur(null);
+    setCur(null); setSteps(false);
+    if (!motionOK) { setStage(3); setCur('0'); return; }
     const words = txtRef.current ? txtRef.current.querySelectorAll('.w') : [];
     const cards = srcRef.current ? srcRef.current.querySelectorAll('.ae-sc') : [];
     const chars = qtxtRef.current ? qtxtRef.current.querySelectorAll('.ch') : [];
     const stats = statRef.current ? statRef.current.querySelectorAll('b') : [];
-    gsap.killTweensOf([...words, ...cards, ...chars, ...stats]);
-    let tl = null;
-    if (motionOK) {
-      setThinking(true);
-      tl = gsap.timeline()
-        .fromTo(chars, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.016 }, 0)
-        .fromTo(words, { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.42, ease: 'power2.out', stagger: 0.03, clearProps: 'filter' }, 0.75)
-        .fromTo(cards, { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: 'expo.out', stagger: 0.07, clearProps: 'transform,opacity' }, 0.55)
-        .fromTo(stats, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.06 }, 1.3);
-    }
-    const t = setTimeout(() => setCur('0'), motionOK ? 1300 : 0);
-    const tt = setTimeout(() => setThinking(false), motionOK ? 1900 : 0);
-    return () => { clearTimeout(t); clearTimeout(tt); if (tl) tl.kill(); };
+    const extra = root.current ? root.current.querySelectorAll('.ae-res, .ae-acts, .ae-rel') : [];
+    gsap.killTweensOf([...words, ...cards, ...chars, ...stats, ...extra]);
+    setStage(0);
+    gsap.set(words, { opacity: 0 }); gsap.set(cards, { opacity: 0, x: 18 }); gsap.set(extra, { opacity: 0, y: 10 });
+    const W0 = 1.25, per = 0.026, wEnd = W0 + words.length * per + 0.3;
+    const tl = gsap.timeline()
+      .fromTo(chars, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.014 }, 0)
+      .to(cards, { x: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.12, clearProps: 'transform,opacity' }, 0.55)
+      .fromTo(words, { opacity: 0, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.32, ease: 'power1.out', stagger: per, clearProps: 'filter' }, W0)
+      .to(extra, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out', stagger: 0.08, clearProps: 'transform,opacity' }, wEnd)
+      .fromTo(stats, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.06 }, wEnd + 0.05);
+    const ts = [setTimeout(() => setStage(1), 500), setTimeout(() => setStage(2), 1150), setTimeout(() => setStage(3), wEnd * 1000), setTimeout(() => setCur('0'), wEnd * 1000 + 150)];
+    return () => { ts.forEach(clearTimeout); tl.kill(); };
   }, [q, run]);
 
   // copy the answer as plain text
   const onCopy = () => {
-    const t = txtRef.current ? txtRef.current.innerText.replace(/\s*\d(?=[\s,.]|$)/g, '').replace(/\s+/g, ' ').trim() : '';
+    const t = data.txt.map(s => typeof s === 'string' ? s : s.t).join('');
     const done = () => { setCopied(true); setTimeout(() => setCopied(false), 1600); };
     try { navigator.clipboard.writeText(t).then(done, done); } catch (e) { done(); }
   };
@@ -6647,18 +6837,16 @@ function AiAnswers({ ready }) {
   // the composer carries the search into the free Maps check
   const onCta = () => { window.KD.prefill = { kw: data.pre[0], city: data.pre[1] }; if (window.KD.prefillScan) window.KD.prefillScan(window.KD.prefill); };
 
-  // scroll-in entrance
+  // scroll-in entrance of the frame (the answer itself is written live, above)
   useEffect(() => {
     const el = root.current; if (!el || !motionOK || !('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver((es) => {
       if (!es[0].isIntersecting) return; io.disconnect();
       gsap.timeline({ defaults: { ease: 'expo.out' } })
-        .from(el.querySelector('.ae-app'), { y: 50, opacity: 0, scale: 0.98, duration: 1.2 }, 0)
-        .from(el.querySelectorAll('.ae-side .rv'), { y: 18, opacity: 0, duration: 0.9, stagger: 0.07 }, 0.25)
-        .from(el.querySelectorAll('.ae-hist li'), { x: -14, opacity: 0, duration: 0.7, stagger: 0.07 }, 0.45)
-        .from(el.querySelectorAll('.ae-msg'), { y: 18, opacity: 0, duration: 0.8, stagger: 0.12 }, 0.5)
-        .from(el.querySelectorAll('.ae-sc'), { x: 24, opacity: 0, duration: 0.8, stagger: 0.07, clearProps: 'transform,opacity' }, 0.7)
-        .from(el.querySelectorAll('.ae-res, .ae-compose'), { y: 18, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.9);
+        .from(el.querySelector('.ae-app'), { y: 50, opacity: 0, scale: 0.985, duration: 1.2 }, 0)
+        .from(el.querySelectorAll('.ae-side .rv'), { y: 16, opacity: 0, duration: 0.9, stagger: 0.06 }, 0.2)
+        .from(el.querySelectorAll('.ae-hist li'), { x: -12, opacity: 0, duration: 0.7, stagger: 0.06 }, 0.4)
+        .from(el.querySelector('.ae-compose'), { y: 16, opacity: 0, duration: 0.8 }, 0.5);
     }, { threshold: 0.15 });
     io.observe(el); return () => io.disconnect();
   }, []);
@@ -6666,23 +6854,54 @@ function AiAnswers({ ready }) {
   let wi = 0;
   const W = (s) => s.split(/(\s+)/).map((p, i) => /^\s+$/.test(p) ? p : html`<span class="w" key=${'w' + (wi++)}>${p}</span>`);
   const on = cur != null ? AI_COL[+cur] : 'blue';
+  const STEPS = [
+    html`Searching for <b>“${data.q}”</b>`,
+    html`Reading <b>4 sources</b><span class="favs">${data.sh.map((sh, i) => html`<span key=${i}>${icon(sh, 14)}</span>`)}</span>`,
+    html`Writing the answer`,
+  ];
+  const others = AI_Q.map((x, i) => i).filter(i => i !== q);
+  const brand = (data.txt.find(s => typeof s !== 'string' && s.c === 0) || { t: 'Your business' }).t;
+  const stars = html`<span class="pv-st" aria-label="5 out of 5 stars">★★★★★</span>`;
+  // what an opened source looks like: a Maps listing, the web page itself, or a Google review
+  const preview = (sh) => {
+    if (sh.src === 'Business Profile') return html`<div class="pv pv-gbp">
+      <div class="pv-map" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="pv-pin"></i></div>
+      <div class="pv-in"><b class="pv-name">${brand}</b><span class="pv-sub">${stars}<span>Google Business Profile</span></span><p><mark>${sh.mark}</mark></p>
+        <span class="pv-btns" aria-hidden="true"><i>Directions</i><i>Call</i><i>Website</i></span></div>
+    </div>`;
+    if (sh.review) return html`<div class="pv pv-rev">
+      <div class="pv-who"><span class="av" aria-hidden="true">${sh.url.slice(0, 1)}</span><span><b>${sh.url}</b>${stars}</span><img src=${LOGOS.googleG} alt="" width="14" height="14" /></div>
+      <p><mark>${sh.mark}</mark></p>
+    </div>`;
+    return html`<div class="pv pv-web">
+      <div class="pv-bar" aria-hidden="true"><i></i><i></i><i></i><span>${sh.url}</span></div>
+      <div class="pv-page"><i class="hd" aria-hidden="true"></i>${sh.lines.map((l, li) => l === 'm' ? html`<p key=${li}><mark>${sh.mark}</mark></p>` : l === 's' ? null : html`<i key=${li} style=${{ width: l + '%' }} aria-hidden="true"></i>`)}</div>
+    </div>`;
+  };
+  const how = stage >= 3 ? 3 : stage;
   return html`<section class="ae" id="where" aria-labelledby="h-where" ref=${root}>
     <div class="ae-wrap">
       <div class="ae-app" style=${{ '--on': AI_HEX[on] }}>
         <div class="ae-glow" aria-hidden="true"></div>
 
         <aside class="ae-side">
-          <div class="ae-brand rv"><span class="ae-spark" aria-hidden="true"><${Sparkles} size=${14} strokeWidth=${2.2} /></span><b>Answer engine</b><span class="tag">Sample answers</span></div>
+          <div class="ae-brand rv"><span class="ae-spark" aria-hidden="true"><${Sparkles} size=${14} strokeWidth=${2.2} /></span><b>AI search</b><span class="tag">Sample answers</span></div>
           <h2 class="ae-h rv" id="h-where">How AI answers choose <em>which business to name</em></h2>
           <p class="ae-lede rv">AI answers quote passages from your site, profile and reviews. An SEO strategist plans those passages page by page, in each market’s language. Pick a phrase to see its source.</p>
 
+          <div class="ae-how rv">
+            <p class="ae-cap">How an AI answer is built</p>
+            <ol>
+              ${AE_HOW.map(([t, d], i) => { const st = how === 3 || i < how ? 'ok' : i === how ? 'now' : ''; return html`<li key=${i} class=${st}><span class="n" aria-hidden="true">${st === 'ok' ? html`<${Check} size=${11} strokeWidth=${3} />` : i + 1}</span><span class="tx"><b>${t}</b><span>${d}</span></span></li>`; })}
+            </ol>
+          </div>
+
           <div class="ae-hist" role="group" aria-label="Buyer searches">
-            <p class="ae-cap">Buyer searches</p>
+            <p class="ae-cap">Buyer searches<span>Today</span></p>
             <ul>
               ${AI_Q.map((x, i) => html`<li key=${i}><button type="button" class=${i === q ? 'is-on' : ''} aria-pressed=${i === q ? 'true' : 'false'} onClick=${() => { if (i !== q) setQ(i); }}>
-                <span class="ic" aria-hidden="true"><${MessageSquare} size=${14} strokeWidth=${2} /></span>
-                <span class="t">${x.q}</span>
-                <span class="mk" aria-hidden="true"><${ArrowUpRight} size=${14} strokeWidth=${2} /></span>
+                <span class="ic" aria-hidden="true"><${Search} size=${13} strokeWidth=${2.2} /></span>
+                <span class="t">${x.q}<small>${x.pre[1]} · ${x.pre[0]}</small></span>
               </button></li>`)}
             </ul>
           </div>
@@ -6695,57 +6914,70 @@ function AiAnswers({ ready }) {
 
         <div class="ae-main">
           <div class="ae-top">
-            <span class="ae-model"><span class="ae-spark sm" aria-hidden="true"><${Sparkles} size=${12} strokeWidth=${2.4} /></span>AI answer<em>sample</em><${ChevronDown} size=${14} strokeWidth=${2} /></span>
+            <span class="ae-crumb"><span class="ae-spark sm" aria-hidden="true"><${Sparkles} size=${11} strokeWidth=${2.4} /></span><b>Answer engine</b><i aria-hidden="true">/</i><span class="qq">${data.q}</span></span>
             <span class="ae-live"><span class="src" aria-hidden="true">${[0, 1, 2, 3].map(i => html`<i key=${i} class=${AI_COL[i] + (cur === String(i) ? ' on' : '')}></i>`)}</span>4 sources</span>
           </div>
 
           <div class="ae-body">
-            <div class="ae-conv" ref=${convRef}>
+            <div class="ae-conv">
               <div class="ae-msg me">
-                <p class="ae-qb" ref=${qtxtRef} key=${q + '-' + run}>${data.q.split('').map((c, i) => c === ' ' ? ' ' : html`<span class="ch" key=${q + '-' + i}>${c}</span>`)}</p>
+                <p class="ae-qt" ref=${qtxtRef} key=${q + '-' + run}>${data.q.split('').map((c, i) => c === ' ' ? ' ' : html`<span class="ch" key=${q + '-' + i}>${c}</span>`)}</p>
               </div>
 
               <div class="ae-msg bot">
-                <span class="ae-orb" aria-hidden="true"><i></i></span>
-                <div class="ae-ans">
-                  <p class=${'ae-think' + (thinking ? ' is-on' : '')} aria-live="polite">${thinking ? html`<span class="shim">Reading your pages and reviews</span>` : html`<i class="pip"></i>Built from 4 of your sources`}</p>
-                  <blockquote class=${'ae-txt' + (thinking ? ' is-stream' : '')} ref=${txtRef} key=${q + '-' + run}>
-                    ${data.txt.map((seg, i) => typeof seg === 'string'
-                      ? html`<span key=${'s' + i}>${W(seg)}</span>`
-                      : html`<span class="nw" key=${'c' + seg.c}><span role="button" tabIndex="0" class=${'cl ' + AI_COL[seg.c] + (cur === String(seg.c) ? ' on' : '')} aria-pressed=${cur === String(seg.c) ? 'true' : 'false'}
-                          onClick=${() => onPhraseClick(String(seg.c))} onPointerEnter=${(e) => { if (hoverOK && e.pointerType === 'mouse') pick(String(seg.c)); }}
-                          onKeyDown=${(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPhraseClick(String(seg.c)); } }}>
-                          ${W(seg.t)}<sup>${seg.c + 1}</sup></span></span>`)}
-                  </blockquote>
+                <div class=${'ae-steps' + (thinking ? ' is-run' : '') + (steps ? ' is-open' : '')}>
+                  <button type="button" class="ae-sh" aria-expanded=${thinking || steps ? 'true' : 'false'} disabled=${thinking} onClick=${() => setSteps(v => !v)}>
+                    <span class="ae-orb" aria-hidden="true"><i></i></span>
+                    <span class="lbl" aria-live="polite">${thinking ? html`<span class="shim">${['Searching', 'Reading sources', 'Writing the answer'][stage]}</span>` : html`Reviewed 4 sources<span class="favs">${data.sh.map((sh, i) => html`<span key=${i}>${icon(sh, 14)}</span>`)}</span><em>2.6s</em>`}</span>
+                    ${thinking ? null : html`<${ChevronDown} size=${15} strokeWidth=${2} className="chev" />`}
+                  </button>
+                  <div class="ae-sl"><ol>
+                    ${STEPS.map((t, i) => html`<li key=${i} class=${stage > i ? 'ok' : stage === i ? 'now' : ''}><span class="dot" aria-hidden="true">${stage > i ? html`<${Check} size=${11} strokeWidth=${3} />` : null}</span><span>${t}</span></li>`)}
+                  </ol></div>
+                </div>
 
-                  <div class="ae-res" aria-label="Where this business appears for the search">
-                    <p class="ae-cap"><${MapPin} size=${12} strokeWidth=${2.2} />Where this business shows up</p>
-                    <ul class="ae-ap" ref=${statRef}>
-                      <li><span>Google results</span><b key=${q + 'a'}>${data.ap[0]}</b></li>
-                      <li><span>Maps pack</span><b key=${q + 'b'}>${data.ap[1]}</b></li>
-                      <li><span>AI answer</span><b key=${q + 'c'}>${data.ap[2]}</b></li>
-                    </ul>
-                  </div>
+                <blockquote class=${'ae-txt' + (thinking ? ' is-stream' : '')} ref=${txtRef} key=${q + '-' + run}>
+                  ${data.txt.map((seg, i) => typeof seg === 'string'
+                    ? html`<span key=${'s' + i}>${W(seg)}</span>`
+                    : html`<span class="nw" key=${'c' + seg.c}><span role="button" tabIndex="0" class=${'cl ' + AI_COL[seg.c] + (cur === String(seg.c) ? ' on' : '')} aria-pressed=${cur === String(seg.c) ? 'true' : 'false'} aria-label=${seg.t + ', source ' + (seg.c + 1) + ': ' + data.sh[seg.c].src}
+                        onClick=${() => onPhraseClick(String(seg.c))} onPointerEnter=${(e) => { if (hoverOK && e.pointerType === 'mouse' && !thinking) pick(String(seg.c)); }}
+                        onKeyDown=${(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPhraseClick(String(seg.c)); } }}>
+                        ${W(seg.t)}<span class="cit" aria-hidden="true">${icon(data.sh[seg.c], 12)}<b>${seg.c + 1}</b></span></span></span>`)}
+                  ${thinking && stage === 2 ? html`<i class="ae-cur" aria-hidden="true"></i>` : null}
+                </blockquote>
 
-                  <div class="ae-acts">
-                    <button type="button" onClick=${onCopy} aria-label="Copy the answer">${copied ? html`<${Check} size=${14} strokeWidth=${2.2} />Copied` : html`<${Copy} size=${14} strokeWidth=${2} />Copy`}</button>
-                    <button type="button" onClick=${() => setRun(r => r + 1)} aria-label="Write the answer again"><${RotateCcw} size=${14} strokeWidth=${2} />Regenerate</button>
-                  </div>
+                <p class=${'ae-hint' + (!thinking && !touched ? ' is-on' : '')}><span class="dot" aria-hidden="true"></span>${hoverOK ? 'Point at' : 'Tap'} a highlighted phrase to see where the AI found it</p>
+
+                <div class="ae-res" aria-label="Where this business appears for the search">
+                  <p class="ae-cap"><${MapPin} size=${12} strokeWidth=${2.2} />Where this business shows up<span>Sample</span></p>
+                  <ul class="ae-ap" ref=${statRef}>
+                    <li><span><img src=${LOGOS.googleG} alt="" width="12" height="12" />Google results</span><b key=${q + 'a'}>${data.ap[0]}</b></li>
+                    <li><span><img src=${LOGOS.mapsIcon} alt="" width="12" height="12" />Maps pack</span><b key=${q + 'b'}>${data.ap[1]}</b></li>
+                    <li><span><${Sparkles} size=${12} strokeWidth=${2.2} />AI answer</span><b key=${q + 'c'}>${data.ap[2]}</b></li>
+                  </ul>
+                </div>
+
+                <div class="ae-acts">
+                  <button type="button" onClick=${onCopy} aria-label="Copy the answer">${copied ? html`<${Check} size=${14} strokeWidth=${2.2} />Copied` : html`<${Copy} size=${14} strokeWidth=${2} />Copy`}</button>
+                  <button type="button" onClick=${() => setRun(r => r + 1)} disabled=${thinking} aria-label="Write the answer again"><${RotateCcw} size=${14} strokeWidth=${2} />Regenerate</button>
+                  <span class="meta">Sample answer · 4 sources</span>
+                </div>
+
+                <div class="ae-rel">
+                  <p class="ae-cap"><${ListChecks} size=${12} strokeWidth=${2.2} />Related</p>
+                  <ul>${others.map(i => html`<li key=${i}><button type="button" onClick=${() => setQ(i)}><span>${AI_Q[i].q}</span><span class="pl" aria-hidden="true">+</span></button></li>`)}</ul>
                 </div>
               </div>
             </div>
 
             <div class=${'ae-srcs' + (cur != null ? ' has-on' : '')} ref=${srcRef} aria-live="polite">
-              <p class="ae-cap">Sources<span>${cur != null ? 'Source ' + (+cur + 1) + ' of 4' : '4 found'}</span></p>
+              <p class="ae-cap">Where the AI found it<span>${cur != null ? (+cur + 1) + ' of 4' : '4 sources'}</span></p>
               ${data.sh.map((sh, i) => {
                 const n = String(i), o = cur === n;
                 return html`<article key=${q + '-' + i} class=${'ae-sc ' + AI_COL[i] + (o ? ' on' : '')} data-s=${n} onClick=${() => onSheetClick(n)} tabIndex="0" aria-expanded=${o ? 'true' : 'false'} onKeyDown=${(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSheetClick(n); } }}>
-                  <header><b>${i + 1}</b>${AI_ICON[sh.src] ? html`<img src=${AI_ICON[sh.src]} alt="" />` : html`<${Globe} size=${13} strokeWidth=${2} />`}<span>${sh.src}</span><em>${sh.url}</em></header>
-                  <div class="ae-q"><div>
-                    ${sh.review ? html`<span class="st" aria-hidden="true">★★★★★</span>` : null}
-                    <p><mark>${sh.mark}</mark></p>
-                    <footer>${sh.foot}<span>Quoted in the answer</span></footer>
-                  </div></div>
+                  <header>${icon(sh, 16)}<span class="h"><span>${sh.src}</span><em>${host(sh.url)}</em></span><b>${i + 1}</b></header>
+                  <p class="sn">${sh.review ? html`<span class="st" aria-hidden="true">★★★★★ </span>` : null}${sh.mark}</p>
+                  <div class="ae-q"><div>${preview(sh)}<footer>${sh.foot}<span>Quoted as phrase ${i + 1}</span></footer></div></div>
                 </article>`;
               })}
             </div>
@@ -6755,9 +6987,10 @@ function AiAnswers({ ready }) {
             <a class="ae-box" href="#scan" id="ansCta" onClick=${onCta}>
               <span class="ae-plus" aria-hidden="true"><${MapPin} size=${15} strokeWidth=${2.2} /></span>
               <span class="ae-in"><span>Run a free Maps ranking check for</span> <b>${data.pre[0]} in ${data.pre[1]}</b><i class="caret" aria-hidden="true"></i></span>
+              <span class="ae-mode" aria-hidden="true">Maps check</span>
               <span class="ae-send" aria-hidden="true"><${ArrowUp} size=${17} strokeWidth=${2.4} /></span>
             </a>
-            <small>Free. Runs on this page in 60 seconds. Answers above are samples.</small>
+            <small>Free. Runs on this page in 60 seconds. The answers above are samples.</small>
           </div>
         </div>
       </div>
@@ -9405,7 +9638,7 @@ createRoot(document.getElementById('root')).render(html`<${App} />`);
 (function(){
   var MQ = matchMedia('(max-width: 1180px)'), RM = matchMedia('(prefers-reduced-motion: reduce)');
   var CFG = {
-    where:     { label: 'AI search views', at: '.ae-top', views: [['The answer', ['.ae-srcs', '.ae-res']], ['Its sources', ['.ae-conv', '.ae-compose']], ['Where you show up', ['.ae-msg.me', '.ae-think', '.ae-txt', '.ae-acts', '.ae-srcs']]] },
+    where:     { label: 'AI search views', at: '.ae-top', views: [['The answer', ['.ae-srcs', '.ae-res']], ['Its sources', ['.ae-conv', '.ae-compose']], ['Where you show up', ['.ae-msg.me', '.ae-steps', '.ae-txt', '.ae-acts', '.ae-srcs']]] },
     services:  { label: 'Service groups', at: '.sv-head', views: [['Plan', ['.sv-row.red', '.sv-row.green']], ['Rank', ['.sv-row.blue', '.sv-row.green']], ['Prove', ['.sv-row.blue', '.sv-row.red']]] },
     scan:      { label: 'Scan views', at: '.sc-head', views: [['Run the scan', ['.bres']], ['Read the result', ['.sbar', '.bmap']]] },
     industries:{ label: 'Industry views', at: '.in-left', views: [['What buyers search', ['.in-moves']], ['Where we start', ['.in-dev']]] },
