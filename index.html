@@ -5140,6 +5140,201 @@ header .kd-rule em{display:none}
   header .kd-rule{width:84px;margin-top:6px}
 }
 
+/* ===================== AI search as an answer-engine app (v53) ===================== */
+#where.ae{--hb:'General Sans','Plus Jakarta Sans',system-ui,sans-serif;--hm:'Geist Mono','JetBrains Mono',ui-monospace,monospace;position:relative;background:radial-gradient(1200px 600px at 78% 0%,rgba(66,133,244,.10),transparent 60%),radial-gradient(900px 500px at 8% 100%,rgba(52,168,83,.06),transparent 60%),#06070B;color:#EEF2F8;overflow:clip}
+#where .ae-wrap{padding:var(--gxp,140px) var(--fwp,64px)}
+#where .ae-app{--on:#4285F4;position:relative;display:grid;grid-template-columns:minmax(300px,340px) minmax(0,1fr);min-height:740px;border-radius:24px;background:linear-gradient(180deg,#0E111A 0%,#0A0C12 100%);box-shadow:0 0 0 1px rgba(238,242,248,.08),0 1px 0 0 rgba(255,255,255,.06) inset,0 60px 120px -50px rgba(0,0,0,.9),0 30px 60px -40px rgba(66,133,244,.25);overflow:hidden;isolation:isolate}
+#where .ae-glow{position:absolute;inset:-30% -10% auto auto;width:760px;height:620px;background:radial-gradient(closest-side,color-mix(in srgb,var(--on) 26%,transparent),transparent 70%);filter:blur(30px);opacity:.55;pointer-events:none;z-index:-1;transition:background .8s var(--expo)}
+#where .ae-cap{display:flex;align-items:center;gap:7px;margin:0 0 12px;font:500 10px/1 var(--hm,var(--mono));letter-spacing:.16em;text-transform:uppercase;color:rgba(238,242,248,.42)}
+#where .ae-cap span{margin-left:auto;letter-spacing:.08em;color:rgba(238,242,248,.5)}
+
+/* sidebar: brand, heading, the three buyer searches as chat history */
+#where .ae-side{display:flex;flex-direction:column;gap:22px;padding:30px 26px 26px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));border-right:1px solid rgba(238,242,248,.07)}
+#where .ae-brand{display:flex;align-items:center;gap:10px;font:600 13.5px/1 var(--hb);color:#EEF2F8}
+#where .ae-brand .tag{margin-left:auto;padding:5px 8px;border-radius:999px;font:500 9px/1 var(--hm,var(--mono));letter-spacing:.14em;text-transform:uppercase;color:#FBBC05;background:rgba(251,188,5,.1);box-shadow:inset 0 0 0 1px rgba(251,188,5,.25)}
+#where .ae-spark{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;color:#fff;background:conic-gradient(from 210deg,#4285F4,#EA4335,#FBBC05,#34A853,#4285F4);box-shadow:0 6px 18px -6px rgba(66,133,244,.7)}
+#where .ae-spark.sm{width:20px;height:20px;border-radius:6px}
+#where .ae-h{margin:6px 0 0;font:500 clamp(30px,2.6vw,38px)/1.04 var(--hb);letter-spacing:-.035em;color:#F3F6FB;text-wrap:balance}
+#where .ae-h em{font-style:normal;background:linear-gradient(92deg,#8AB4F8 0%,#4285F4 60%,#7FA8FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#where .ae-lede{margin:-6px 0 0;font:400 14px/1.6 var(--hb);color:rgba(238,242,248,.6)}
+#where .ae-hist ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#where .ae-hist button{position:relative;display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:0;border-radius:12px;background:transparent;color:rgba(238,242,248,.68);font:500 14px/1.3 var(--hb);text-align:left;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+#where .ae-hist button .ic{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:8px;background:rgba(238,242,248,.06);color:rgba(238,242,248,.6);transition:inherit}
+#where .ae-hist button .t{flex:1;min-width:0}
+#where .ae-hist button .mk{opacity:0;transform:translate(-4px,4px);transition:opacity .3s var(--ease),transform .3s var(--ease);color:rgba(238,242,248,.5)}
+#where .ae-hist button:hover{background:rgba(238,242,248,.045);color:#EEF2F8}
+#where .ae-hist button:hover .mk{opacity:1;transform:none}
+#where .ae-hist button.is-on{background:rgba(238,242,248,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(238,242,248,.08)}
+#where .ae-hist button.is-on::before{content:"";position:absolute;left:-26px;top:50%;width:3px;height:22px;margin-top:-11px;border-radius:0 3px 3px 0;background:var(--on);transition:background .6s var(--expo)}
+#where .ae-hist button.is-on .ic{background:var(--on);color:#fff;transition:background .6s var(--expo)}
+#where .ae-hist button:focus-visible{outline:2px solid #8AB4F8;outline-offset:2px}
+#where .ae-eng{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid rgba(238,242,248,.07);font:500 12.5px/1.3 var(--hb);color:rgba(238,242,248,.55)}
+#where .ae-eng .stack{display:flex}
+#where .ae-eng .stack span{display:grid;place-items:center;width:28px;height:28px;margin-left:-7px;border-radius:50%;background:#F3F5F9;box-shadow:0 0 0 2px #0C0F16}
+#where .ae-eng .stack span:first-child{margin-left:0}
+#where .ae-eng .stack img{width:15px;height:15px;object-fit:contain}
+
+/* main pane */
+#where .ae-main{display:flex;flex-direction:column;min-width:0}
+#where .ae-top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px;padding:0 22px 0 26px;border-bottom:1px solid rgba(238,242,248,.07)}
+#where .ae-model{display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 8px;border-radius:10px;font:600 14px/1 var(--hb);color:#EEF2F8;transition:background .3s}
+#where .ae-model:hover{background:rgba(238,242,248,.05)}
+#where .ae-model em{font:500 9.5px/1 var(--hm,var(--mono));font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,242,248,.45)}
+#where .ae-model svg:last-child{color:rgba(238,242,248,.45)}
+#where .ae-live{display:inline-flex;align-items:center;gap:9px;font:500 12px/1 var(--hb);color:rgba(238,242,248,.6)}
+#where .ae-live .src{display:flex;gap:4px}
+#where .ae-live .src i{width:7px;height:7px;border-radius:50%;opacity:.35;transition:opacity .4s,transform .4s var(--expo)}
+#where .ae-live .src i.blue{background:#4285F4}#where .ae-live .src i.red{background:#EA4335}#where .ae-live .src i.yellow{background:#FBBC05}#where .ae-live .src i.green{background:#34A853}
+#where .ae-live .src i.on{opacity:1;transform:scale(1.35)}
+#where .ae-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,24vw,340px);min-height:0}
+#where .ae-conv{display:flex;flex-direction:column;gap:26px;padding:34px 40px 18px;min-width:0}
+
+/* messages */
+#where .ae-msg.me{display:flex;justify-content:flex-end}
+#where .ae-qb{margin:0;max-width:80%;padding:13px 18px;border-radius:22px 22px 6px 22px;background:rgba(238,242,248,.08);box-shadow:inset 0 0 0 1px rgba(238,242,248,.06);font:500 15.5px/1.4 var(--hb);color:#F3F6FB}
+#where .ae-msg.bot{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;align-items:start}
+#where .ae-orb{position:relative;width:34px;height:34px;border-radius:50%;background:conic-gradient(from 0deg,#4285F4,#EA4335,#FBBC05,#34A853,#4285F4);animation:aeSpin 6s linear infinite;box-shadow:0 0 24px -4px color-mix(in srgb,var(--on) 70%,transparent)}
+#where .ae-orb i{position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2A3142,#0B0E15 70%)}
+#where .ae-orb::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 12px 2px rgba(255,255,255,.5)}
+@keyframes aeSpin{to{transform:rotate(360deg)}}
+#where .ae-ans{min-width:0}
+#where .ae-think{display:flex;align-items:center;gap:8px;margin:7px 0 14px;font:500 10.5px/1 var(--hm,var(--mono));letter-spacing:.14em;text-transform:uppercase;color:rgba(238,242,248,.5)}
+#where .ae-think .pip{width:6px;height:6px;border-radius:50%;background:#34A853;box-shadow:0 0 0 3px rgba(52,168,83,.18)}
+#where .ae-think .shim{background:linear-gradient(90deg,rgba(238,242,248,.35) 0%,#fff 50%,rgba(238,242,248,.35) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aeShim 1.4s linear infinite}
+@keyframes aeShim{from{background-position:100% 0}to{background-position:-100% 0}}
+#where .ae-txt{margin:0;font:400 clamp(19px,1.55vw,23px)/1.6 var(--hb);letter-spacing:-.012em;color:#E6EAF2}
+#where .ae-txt .nw{white-space:normal}
+#where .ae-txt .cl{position:relative;padding:1px 3px;margin:0 -1px;border-radius:7px;cursor:pointer;background-image:linear-gradient(var(--c),var(--c));background-size:100% 1.5px;background-position:0 100%;background-repeat:no-repeat;transition:background-color .35s var(--ease),background-size .45s var(--expo),color .3s}
+#where .ae-txt .cl.blue{--c:#4285F4}#where .ae-txt .cl.red{--c:#EA4335}#where .ae-txt .cl.yellow{--c:#FBBC05}#where .ae-txt .cl.green{--c:#34A853}
+#where .ae-txt .cl sup{display:inline-grid;place-items:center;min-width:17px;height:17px;margin-left:5px;padding:0 4px;border-radius:6px;vertical-align:.45em;font:600 10px/1 var(--hm,var(--mono));color:rgba(238,242,248,.75);background:rgba(238,242,248,.1);transition:background .3s,color .3s}
+#where .ae-txt .cl:hover,#where .ae-txt .cl.on{color:#fff;background-color:color-mix(in srgb,var(--c) 18%,transparent)}
+#where .ae-txt .cl.on{background-size:100% 0}
+#where .ae-txt .cl.on sup{background:var(--c);color:#0B0D12}
+#where .ae-txt .cl:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+
+/* result widget + actions */
+#where .ae-res{margin-top:24px;padding:16px 18px 18px;border-radius:18px;background:linear-gradient(180deg,rgba(238,242,248,.05),rgba(238,242,248,.02));box-shadow:inset 0 0 0 1px rgba(238,242,248,.08)}
+#where .ae-res .ae-cap{margin-bottom:14px;color:rgba(238,242,248,.55)}
+#where .ae-res .ae-ap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#where .ae-res .ae-ap li{display:flex;flex-direction:column;gap:9px;padding:0 16px;border-left:1px solid rgba(238,242,248,.08);overflow:hidden}
+#where .ae-res .ae-ap li:first-child{padding-left:0;border-left:0}
+#where .ae-res .ae-ap span{font:500 12px/1 var(--hb);color:rgba(238,242,248,.55)}
+#where .ae-res .ae-ap b{display:block;font:500 clamp(22px,2vw,28px)/1 var(--hb);letter-spacing:-.03em;color:#fff}
+#where .ae-acts{display:flex;gap:6px;margin-top:14px}
+#where .ae-acts button{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:rgba(238,242,248,.55);font:500 12.5px/1 var(--hb);cursor:pointer;transition:background .25s,color .25s}
+#where .ae-acts button:hover{background:rgba(238,242,248,.06);color:#fff}
+#where .ae-acts button:focus-visible{outline:2px solid #8AB4F8;outline-offset:1px}
+
+/* sources panel */
+#where .ae-srcs{padding:26px 22px 22px;border-left:1px solid rgba(238,242,248,.07);background:rgba(238,242,248,.012);display:flex;flex-direction:column;gap:8px}
+#where .ae-sc{--c:#4285F4;border-radius:14px;background:rgba(238,242,248,.03);box-shadow:inset 0 0 0 1px rgba(238,242,248,.07);cursor:pointer;transition:background .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--expo)}
+#where .ae-sc.red{--c:#EA4335}#where .ae-sc.yellow{--c:#FBBC05}#where .ae-sc.green{--c:#34A853}
+#where .ae-sc header{display:flex;align-items:center;gap:9px;padding:12px 14px;font:600 13.5px/1.2 var(--hb);color:rgba(238,242,248,.82)}
+#where .ae-sc header b{display:grid;place-items:center;flex:0 0 20px;height:20px;border-radius:6px;font:600 10.5px/1 var(--hm,var(--mono));color:rgba(238,242,248,.7);background:rgba(238,242,248,.08);transition:background .3s,color .3s}
+#where .ae-sc header img,#where .ae-sc header svg{flex:0 0 15px;width:15px;height:15px;color:rgba(238,242,248,.6)}
+#where .ae-sc header span{white-space:nowrap}
+#where .ae-sc header em{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 10.5px/1 var(--hm,var(--mono));font-style:normal;color:rgba(238,242,248,.38)}
+#where .ae-sc .ae-q{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--expo)}
+#where .ae-sc .ae-q>div{overflow:hidden;padding:0 14px}
+#where .ae-sc .ae-q p{margin:0;font:400 14.5px/1.55 var(--hb);color:rgba(238,242,248,.86)}
+#where .ae-sc mark{color:#fff;background:linear-gradient(color-mix(in srgb,var(--c) 30%,transparent),color-mix(in srgb,var(--c) 30%,transparent)) no-repeat 0 100%/100% 42%;padding:0 2px;border-radius:2px}
+#where .ae-sc .st{display:block;margin-bottom:6px;color:#FBBC05;font-size:12px;letter-spacing:.12em}
+#where .ae-sc footer{display:flex;justify-content:space-between;gap:8px;margin:12px 0 14px;padding-top:10px;border-top:1px dashed rgba(238,242,248,.1);font:500 9.5px/1 var(--hm,var(--mono));letter-spacing:.14em;text-transform:uppercase;color:rgba(238,242,248,.4)}
+#where .ae-sc footer span{color:var(--c)}
+#where .ae-sc:hover{background:rgba(238,242,248,.05)}
+#where .ae-sc.on{background:color-mix(in srgb,var(--c) 9%,rgba(14,17,26,.9));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 18px 40px -22px color-mix(in srgb,var(--c) 70%,transparent)}
+#where .ae-sc.on header{color:#fff}
+#where .ae-sc.on header b{background:var(--c);color:#0B0D12}
+#where .ae-sc.on .ae-q{grid-template-rows:1fr}
+#where .ae-srcs.has-on .ae-sc:not(.on){opacity:.7}
+#where .ae-sc:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+
+/* composer = the free Maps check */
+#where .ae-compose{padding:8px 40px 24px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#where .ae-box{display:flex;align-items:center;gap:12px;width:100%;max-width:820px;min-height:60px;padding:8px 8px 8px 10px;border-radius:999px;text-decoration:none;color:#EEF2F8;background:rgba(238,242,248,.06);box-shadow:inset 0 0 0 1px rgba(238,242,248,.12),0 20px 40px -24px rgba(0,0,0,.8);transition:box-shadow .35s var(--ease),background .35s var(--ease)}
+#where .ae-box:hover{background:rgba(238,242,248,.085);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--on) 60%,transparent),0 0 0 6px color-mix(in srgb,var(--on) 12%,transparent),0 20px 40px -24px rgba(0,0,0,.8)}
+#where .ae-box:focus-visible{outline:2px solid #8AB4F8;outline-offset:3px}
+#where .ae-plus{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:50%;background:rgba(238,242,248,.07);color:rgba(238,242,248,.75)}
+#where .ae-in{flex:1;min-width:0;font:400 15.5px/1.35 var(--hb);color:rgba(238,242,248,.55)}
+#where .ae-in b{font-weight:500;color:#fff}
+#where .ae-in .caret{display:inline-block;width:2px;height:1.1em;margin-left:3px;vertical-align:-.18em;background:var(--on);animation:aeBlink 1s steps(1) infinite}
+@keyframes aeBlink{50%{opacity:0}}
+#where .ae-send{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:50%;background:#F3F6FB;color:#0B0D12;transition:transform .35s var(--expo),background .35s}
+#where .ae-box:hover .ae-send{transform:translateY(-2px);background:#fff}
+#where .ae-compose small{font:400 11.5px/1.4 var(--hb);color:rgba(238,242,248,.4);text-align:center}
+
+@media (prefers-reduced-motion:reduce){
+  #where .ae-orb,#where .ae-think .shim,#where .ae-in .caret{animation:none}
+}
+
+/* tablets */
+@media (max-width:1180px){
+  #where .ae-wrap{padding:var(--gxp,112px) clamp(16px,4vw,40px)}
+  #where .ae-app{grid-template-columns:1fr;min-height:0;border-radius:22px}
+  #where .ae-side{border-right:0;border-bottom:1px solid rgba(238,242,248,.07);padding:26px 24px 22px;gap:18px}
+  #where .ae-hist ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #where .ae-hist button{flex-direction:column;align-items:flex-start;gap:9px;padding:12px;font-size:13.5px;box-shadow:inset 0 0 0 1px rgba(238,242,248,.07)}
+  #where .ae-hist button .mk{display:none}
+  #where .ae-hist button.is-on::before{display:none}
+  #where .ae-eng{margin-top:0;padding-top:14px}
+  #where .ae-body{grid-template-columns:1fr}
+  #where .ae-srcs{border-left:0;border-top:1px solid rgba(238,242,248,.07)}
+  #where .ae-conv{padding:26px 24px 10px}
+  #where .ae-compose{padding:14px 24px 22px}
+  #where .mbv{margin:12px 24px 0!important}
+}
+/* phones */
+@media (max-width:760px){
+  #where .ae-wrap{padding:72px 12px 40px}
+  #where .ae-app{border-radius:20px}
+  #where .ae-side{padding:20px 16px 16px;gap:14px}
+  #where .ae-brand{font-size:12.5px}
+  #where .ae-h{font-size:clamp(28px,8.2vw,34px)}
+  #where .ae-lede{font-size:13.5px;margin-top:-4px}
+  #where .ae-hist .ae-cap{margin-bottom:8px}
+  #where .ae-hist ul{grid-template-columns:1fr;gap:4px}
+  #where .ae-hist button{flex-direction:row;align-items:center;padding:9px 10px;font-size:13.5px}
+  #where .ae-hist button .ic{flex-basis:24px;height:24px}
+  #where .ae-eng{display:none}
+  #where .ae-top{height:50px;padding:0 12px 0 14px}
+  #where .ae-model{font-size:13px}
+  #where .mbv{margin:12px 14px 0!important}
+  #where .ae-conv{padding:18px 16px 6px;gap:16px}
+  #where .ae-qb{max-width:92%;font-size:14.5px;padding:11px 15px}
+  #where .ae-msg.bot{grid-template-columns:28px minmax(0,1fr);gap:11px}
+  #where .ae-orb{width:28px;height:28px}
+  #where .ae-orb::after{inset:9px}
+  #where .ae-think{margin:6px 0 10px}
+  #where .ae-txt{font-size:17px;line-height:1.55}
+  #where .ae-res{margin-top:6px;padding:14px}
+  #where .ae-res .ae-ap li{padding:0 10px}
+  #where .ae-res .ae-ap b{font-size:21px}
+  #where .ae-res .ae-ap span{font-size:11px}
+  #where .ae-srcs{padding:16px 14px 14px;border-top:0}
+  #where .ae-sc header{padding:11px 12px;font-size:13px}
+  #where .ae-sc header em{display:none}
+  #where .ae-compose{padding:10px 14px 16px}
+  #where .ae-box{min-height:54px;padding:6px 6px 6px 8px}
+  #where .ae-plus{flex-basis:34px;height:34px}
+  #where .ae-in{font-size:13.5px}
+  #where .ae-send{flex-basis:40px;height:40px}
+  #where[data-mbv="2"] .ae-res{margin-top:0}
+}
+@media (min-width:1400px){#where .ae-txt .cl{white-space:nowrap}}
+#where .ae-txt .cl sup{transition:background .3s,color .3s,opacity .5s var(--expo),transform .5s var(--expo)}
+#where .ae-txt.is-stream .cl{background-size:0 1.5px;pointer-events:none}
+#where .ae-txt.is-stream .cl sup{opacity:0;transform:scale(.4)}
+#where .ae-txt .w{white-space:nowrap}
+@media (max-width:760px){
+  #where .ae-brand{display:none}
+  #where .ae-side{padding-top:18px;gap:12px}
+  #where .ae-h{margin-top:0}
+  #where .ae-hist button{padding:8px 10px}
+  #where .ae-conv{gap:12px}
+  #where .ae-acts{margin-top:8px}
+  #where .ae-compose small{font-size:11px}
+}
+
 /* ================= MOBILE + TABLET SCENES (<=1180px). Nothing here applies to desktop. ================= */
 .mbv,.mb-ind{display:none}
 @media (max-width:1180px){
@@ -5374,7 +5569,7 @@ import {
   Scale, Home, UtensilsCrossed, HeartPulse, GraduationCap, PawPrint, ShoppingBag, Flame,
   BookOpen, ListChecks, ScanSearch, MessageCircle, Languages, Camera, CheckCircle2,
   Search, Store, MessageSquare, Bot, Play, Pause, Star, FolderOpen, Clock, Mail, LayoutGrid, Workflow,
-  Linkedin, Instagram, ArrowUp, Terminal, Cookie, CalendarDays
+  Linkedin, Instagram, ArrowUp, Terminal, Cookie, CalendarDays, Copy, RotateCcw, Check
 } from 'lucide-react';
 
 const html = htm.bind(React.createElement);
@@ -6398,107 +6593,58 @@ const AI_ENGINES = [['ChatGPT', LOGOS.openai], ['Gemini', LOGOS.geminiIcon], ['P
 
 function AiAnswers({ ready }) {
   const [q, setQ] = useState(0);
-  const [cur, setCur] = useState(null);           // open source: '0'..'3' or null (v3: cur)
+  const [cur, setCur] = useState(null);           // open source: '0'..'3' or null
   const [thinking, setThinking] = useState(false);
-  const root = useRef(null), txtRef = useRef(null), deckRef = useRef(null), tiltRef = useRef(null);
-  const qRef = useRef(null), indRef = useRef(null), bodyRef = useRef(null), beamRef = useRef(null), qtxtRef = useRef(null), statRef = useRef(null);
+  const [copied, setCopied] = useState(false);
+  const [run, setRun] = useState(0);              // bumps on "regenerate" to replay the answer
+  const root = useRef(null), txtRef = useRef(null), srcRef = useRef(null), qtxtRef = useRef(null), statRef = useRef(null), convRef = useRef(null);
   const data = AI_Q[q];
 
-  // a phrase or a sheet picks its source; with a mouse, hovering a phrase already opened it, so a click keeps it open (v3 rule)
+  // a phrase or a source picks its source; with a mouse, hovering a phrase already opened it, so a click keeps it open
   const pick = (n) => setCur(n);
   const onPhraseClick = (n) => { if (cur === n && !hoverOK) setCur(null); else setCur(n); };
   const onSheetClick = (n) => setCur(cur === n ? null : n);
 
-  // first time the stage is half in view, open source 1 (v3 inView rule)
+  // first time the app is half in view, open source 1
   useEffect(() => {
-    const el = root.current && root.current.querySelector('.ai-win'); if (!el || !('IntersectionObserver' in window)) return;
+    const el = root.current && root.current.querySelector('.ae-app'); if (!el || !('IntersectionObserver' in window)) return;
     let done = false;
-    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting && !done) { done = true; setTimeout(() => setCur(c => c == null ? '0' : c), motionOK ? 500 : 0); io.disconnect(); } }, { threshold: 0.5 });
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting && !done) { done = true; setTimeout(() => setCur(c => c == null ? '0' : c), motionOK ? 500 : 0); io.disconnect(); } }, { threshold: 0.4 });
     io.observe(el); return () => io.disconnect();
   }, []);
 
-  // the white pill slides under the active search
-  const placeInd = (animate) => {
-    const track = qRef.current, ind = indRef.current; if (!track || !ind) return;
-    const b = track.querySelector('button.is-on'); if (!b) return;
-    const to = { x: b.offsetLeft, y: b.offsetTop, width: b.offsetWidth, height: b.offsetHeight };
-    if (animate && motionOK) gsap.to(ind, { ...to, duration: 0.7, ease: 'expo.out' }); else gsap.set(ind, to);
-  };
-  const firstQ = useRef(true), prevQ = useRef(-1);
-  useLayoutEffect(() => { const first = prevQ.current === -1, changed = prevQ.current !== q; prevQ.current = q; if (changed) placeInd(!first); });
-  useEffect(() => {
-    const f = () => placeInd(false);
-    window.addEventListener('resize', f);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(f);
-    const t = setTimeout(f, 800);
-    return () => { window.removeEventListener('resize', f); clearTimeout(t); };
-  }, []);
-
-  // query switch: the search is typed, the answer re-types word by word and the sheets are dealt again, then source 1 opens (v3 setQ)
+  // query switch (or regenerate): the question is typed, the answer streams in word by word, the sources are dealt, then source 1 opens
+  const firstQ = useRef(true);
   useLayoutEffect(() => {
     if (firstQ.current) { firstQ.current = false; return; }
     setCur(null);
     const words = txtRef.current ? txtRef.current.querySelectorAll('.w') : [];
-    const sheets = deckRef.current ? deckRef.current.querySelectorAll('.sheet') : [];
+    const cards = srcRef.current ? srcRef.current.querySelectorAll('.ae-sc') : [];
     const chars = qtxtRef.current ? qtxtRef.current.querySelectorAll('.ch') : [];
     const stats = statRef.current ? statRef.current.querySelectorAll('b') : [];
-    gsap.killTweensOf([...words, ...sheets, ...chars, ...stats]);
+    gsap.killTweensOf([...words, ...cards, ...chars, ...stats]);
     let tl = null;
     if (motionOK) {
       setThinking(true);
       tl = gsap.timeline()
-        .fromTo(chars, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.014 }, 0)
-        .fromTo(sheets, { y: 50, opacity: 0, rotate: 6 }, { y: 0, opacity: 1, rotate: 0, duration: 0.8, ease: 'expo.out', stagger: 0.08, clearProps: 'transform,opacity' }, 0.15)
-        .fromTo(words, { opacity: 0, y: 6, filter: 'blur(5px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.45, ease: 'power2.out', stagger: 0.022, clearProps: 'filter' }, 0.3)
-        .fromTo(stats, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.06 }, 0.3);
+        .fromTo(chars, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.016 }, 0)
+        .fromTo(words, { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.42, ease: 'power2.out', stagger: 0.03, clearProps: 'filter' }, 0.75)
+        .fromTo(cards, { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: 'expo.out', stagger: 0.07, clearProps: 'transform,opacity' }, 0.55)
+        .fromTo(stats, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.06 }, 1.3);
     }
-    const t = setTimeout(() => setCur('0'), motionOK ? 760 : 0);
-    const tt = setTimeout(() => setThinking(false), motionOK ? 1500 : 0);
+    const t = setTimeout(() => setCur('0'), motionOK ? 1300 : 0);
+    const tt = setTimeout(() => setThinking(false), motionOK ? 1900 : 0);
     return () => { clearTimeout(t); clearTimeout(tt); if (tl) tl.kill(); };
-  }, [q]);
+  }, [q, run]);
 
-  // a thin line links the open phrase to its sheet (desktop only, decorative)
-  useLayoutEffect(() => {
-    const svg = beamRef.current, body = bodyRef.current; if (!svg || !body) return;
-    const path = svg.querySelector('path'), dot = svg.querySelector('circle');
-    const draw = (animate) => {
-      gsap.killTweensOf([path, dot, svg.querySelector('.d0')]);
-      const badge = txtRef.current && txtRef.current.querySelector('.cl.on sup');
-      const deck = deckRef.current;
-      if (cur == null || !badge || !deck || window.innerWidth <= 1180) { gsap.set([path, dot, svg.querySelector('.d0')], { opacity: 0 }); return; }
-      const br = body.getBoundingClientRect(), b = badge.getBoundingClientRect(), d = deck.getBoundingClientRect();
-      const card = deck.querySelector('.shp.on .sheet'); const cw = card ? card.offsetWidth : 340;
-      const sx = d.left - br.left, sy = b.top - br.top + b.height / 2;   // from the column divider, level with the badge
-      const ex = d.left - br.left + d.width / 2 - cw / 2 - 3, ey = d.top - br.top + d.height / 2;
-      const pull = Math.max(40, (ex - sx) * 0.55);
-      path.setAttribute('d', `M${sx},${sy} C${sx + pull},${sy} ${ex - pull},${ey} ${ex},${ey}`);
-      const col = AI_HEX[AI_COL[+cur]];
-      path.setAttribute('stroke', col); dot.setAttribute('fill', col); dot.setAttribute('cx', ex); dot.setAttribute('cy', ey);
-      const d0 = svg.querySelector('.d0'); d0.setAttribute('fill', col); d0.setAttribute('cx', sx); d0.setAttribute('cy', sy);
-      const len = path.getTotalLength(); path.style.strokeDasharray = len;
-      if (animate && motionOK) {
-        gsap.set(path, { opacity: 1, strokeDashoffset: len });
-        gsap.set(svg.querySelector('.d0'), { opacity: 1 });
-        gsap.to(path, { strokeDashoffset: 0, duration: 0.8, ease: 'power3.out', delay: 0.2 });
-        gsap.fromTo(dot, { opacity: 0, scale: 0.3, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.5, delay: 0.8, ease: 'back.out(2)' });
-      } else gsap.set([path, dot, svg.querySelector('.d0')], { opacity: 1, strokeDashoffset: 0, scale: 1 });
-    };
-    draw(true);
-    const onR = () => draw(false);
-    window.addEventListener('resize', onR); return () => window.removeEventListener('resize', onR);
-  }, [cur, q]);
+  // copy the answer as plain text
+  const onCopy = () => {
+    const t = txtRef.current ? txtRef.current.innerText.replace(/\s*\d(?=[\s,.]|$)/g, '').replace(/\s+/g, ' ').trim() : '';
+    const done = () => { setCopied(true); setTimeout(() => setCopied(false), 1600); };
+    try { navigator.clipboard.writeText(t).then(done, done); } catch (e) { done(); }
+  };
 
-  // the deck tilts a little under the pointer
-  useEffect(() => {
-    const deck = deckRef.current, inner = tiltRef.current; if (!deck || !inner || !hoverOK || !motionOK) return;
-    const rx = gsap.quickTo(inner, 'rotationX', { duration: 0.9, ease: 'power3.out' }), ry = gsap.quickTo(inner, 'rotationY', { duration: 0.9, ease: 'power3.out' });
-    const mv = (e) => { const r = deck.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5; rx(-py * 8); ry(px * 10); };
-    const lv = () => { rx(0); ry(0); };
-    deck.addEventListener('pointermove', mv); deck.addEventListener('pointerleave', lv);
-    return () => { deck.removeEventListener('pointermove', mv); deck.removeEventListener('pointerleave', lv); };
-  }, []);
-
-  // the CTA carries the search into the free Maps check (v3 #ansCta prefill)
+  // the composer carries the search into the free Maps check
   const onCta = () => { window.KD.prefill = { kw: data.pre[0], city: data.pre[1] }; if (window.KD.prefillScan) window.KD.prefillScan(window.KD.prefill); };
 
   // scroll-in entrance
@@ -6507,52 +6653,63 @@ function AiAnswers({ ready }) {
     const io = new IntersectionObserver((es) => {
       if (!es[0].isIntersecting) return; io.disconnect();
       gsap.timeline({ defaults: { ease: 'expo.out' } })
-        .from(el.querySelectorAll('.ai-head .rv'), { y: 26, opacity: 0, duration: 1, stagger: 0.1 }, 0)
-        .from(el.querySelector('.ai-q'), { y: 16, opacity: 0, duration: 0.8 }, 0.3)
-        .from(el.querySelector('.ai-win'), { y: 44, opacity: 0, scale: 0.97, duration: 1.1 }, 0.4)
-        .from(el.querySelectorAll('.sheet'), { y: 70, opacity: 0, rotate: 8, duration: 1, stagger: 0.09, clearProps: 'transform,opacity' }, 0.6)
-        .from(el.querySelectorAll('.appear li, .ai-cta'), { y: 20, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.9);
-    }, { threshold: 0.2 });
+        .from(el.querySelector('.ae-app'), { y: 50, opacity: 0, scale: 0.98, duration: 1.2 }, 0)
+        .from(el.querySelectorAll('.ae-side .rv'), { y: 18, opacity: 0, duration: 0.9, stagger: 0.07 }, 0.25)
+        .from(el.querySelectorAll('.ae-hist li'), { x: -14, opacity: 0, duration: 0.7, stagger: 0.07 }, 0.45)
+        .from(el.querySelectorAll('.ae-msg'), { y: 18, opacity: 0, duration: 0.8, stagger: 0.12 }, 0.5)
+        .from(el.querySelectorAll('.ae-sc'), { x: 24, opacity: 0, duration: 0.8, stagger: 0.07, clearProps: 'transform,opacity' }, 0.7)
+        .from(el.querySelectorAll('.ae-res, .ae-compose'), { y: 18, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.9);
+    }, { threshold: 0.15 });
     io.observe(el); return () => io.disconnect();
   }, []);
 
   let wi = 0;
   const W = (s) => s.split(/(\s+)/).map((p, i) => /^\s+$/.test(p) ? p : html`<span class="w" key=${'w' + (wi++)}>${p}</span>`);
-  return html`<section class="ai ax" id="where" aria-labelledby="h-where" ref=${root}>
-    <div class="wrap">
-      <div class="ai-panel" onPointerMove=${(e) => { const t = e.currentTarget, r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); }}>
-        <div class="ai-bg" aria-hidden="true"><i></i><i></i><i class="cols"></i><i class="grain"></i></div>
-        <div class="ai-head">
-          <div>
-            <span class="eyebrow rv"><i class="gdots" aria-hidden="true"><b></b><b></b><b></b><b></b></i>AI search</span>
-            <h2 class="h2 rv" id="h-where">How AI answers choose <em>which business to name</em></h2>
+  const on = cur != null ? AI_COL[+cur] : 'blue';
+  return html`<section class="ae" id="where" aria-labelledby="h-where" ref=${root}>
+    <div class="ae-wrap">
+      <div class="ae-app" style=${{ '--on': AI_HEX[on] }}>
+        <div class="ae-glow" aria-hidden="true"></div>
+
+        <aside class="ae-side">
+          <div class="ae-brand rv"><span class="ae-spark" aria-hidden="true"><${Sparkles} size=${14} strokeWidth=${2.2} /></span><b>Answer engine</b><span class="tag">Sample answers</span></div>
+          <h2 class="ae-h rv" id="h-where">How AI answers choose <em>which business to name</em></h2>
+          <p class="ae-lede rv">AI answers quote passages from your site, profile and reviews. An SEO strategist plans those passages page by page, in each market’s language. Pick a phrase to see its source.</p>
+
+          <div class="ae-hist" role="group" aria-label="Buyer searches">
+            <p class="ae-cap">Buyer searches</p>
+            <ul>
+              ${AI_Q.map((x, i) => html`<li key=${i}><button type="button" class=${i === q ? 'is-on' : ''} aria-pressed=${i === q ? 'true' : 'false'} onClick=${() => { if (i !== q) setQ(i); }}>
+                <span class="ic" aria-hidden="true"><${MessageSquare} size=${14} strokeWidth=${2} /></span>
+                <span class="t">${x.q}</span>
+                <span class="mk" aria-hidden="true"><${ArrowUpRight} size=${14} strokeWidth=${2} /></span>
+              </button></li>`)}
+            </ul>
           </div>
-          <div>
-            <p class="lede rv">AI answers quote passages from your site, profile and reviews. An SEO strategist plans those passages page by page, in each market’s language. Pick a phrase to see its source. <span class="tag">Sample answers</span></p>
-            <div class="engines rv"><span class="stack">${AI_ENGINES.map(([n, s]) => html`<span key=${n} title=${n}><img src=${s} alt=${n} /></span>`)}</span>Where buyers now ask</div>
+
+          <div class="ae-eng rv">
+            <span class="stack">${AI_ENGINES.map(([n, s]) => html`<span key=${n} title=${n}><img src=${s} alt=${n} /></span>`)}</span>
+            <span>Where buyers now ask</span>
           </div>
-        </div>
-        <div class="ai-q" role="group" aria-label="Buyer searches" ref=${qRef}>
-          <i class="ind" aria-hidden="true" ref=${indRef}></i>
-          ${AI_Q.map((x, i) => html`<button type="button" key=${i} class=${i === q ? 'is-on' : ''} aria-pressed=${i === q ? 'true' : 'false'} onClick=${() => setQ(i)}><${Search} size=${14} strokeWidth=${2.2} />${x.q}</button>`)}
-        </div>
-        <div class="ai-win">
-          <div class="win-bar">
-            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="win-title"><${Sparkles} size=${13} strokeWidth=${2.2} />AI answer<em>·</em><em>sample</em></span>
-            <span class="win-live"><span class="src" aria-hidden="true">${[0, 1, 2, 3].map(i => html`<i key=${i} class=${cur === String(i) ? 'on' : ''}></i>`)}</span><span class="wl-t">4 sources</span></span>
+        </aside>
+
+        <div class="ae-main">
+          <div class="ae-top">
+            <span class="ae-model"><span class="ae-spark sm" aria-hidden="true"><${Sparkles} size=${12} strokeWidth=${2.4} /></span>AI answer<em>sample</em><${ChevronDown} size=${14} strokeWidth=${2} /></span>
+            <span class="ae-live"><span class="src" aria-hidden="true">${[0, 1, 2, 3].map(i => html`<i key=${i} class=${AI_COL[i] + (cur === String(i) ? ' on' : '')}></i>`)}</span>4 sources</span>
           </div>
-          <div class="win-body" ref=${bodyRef}>
-            <div class="chat">
-              <div class="msg me">
-                <span class="av" aria-hidden="true"><${Search} size=${14} strokeWidth=${2.2} /></span>
-                <p class="qtxt" ref=${qtxtRef} key=${q}>${data.q.split('').map((c, i) => c === ' ' ? ' ' : html`<span class="ch" key=${q + '-' + i}>${c}</span>`)}</p>
+
+          <div class="ae-body">
+            <div class="ae-conv" ref=${convRef}>
+              <div class="ae-msg me">
+                <p class="ae-qb" ref=${qtxtRef} key=${q + '-' + run}>${data.q.split('').map((c, i) => c === ' ' ? ' ' : html`<span class="ch" key=${q + '-' + i}>${c}</span>`)}</p>
               </div>
-              <div class="msg bot">
-                <span class="orb" aria-hidden="true"></span>
-                <div class="bub">
-                  <p class="think" aria-live="polite">${thinking ? html`<b></b>Reading your pages and reviews` : html`<i class="pip"></i>Built from 4 of your sources`}</p>
-                  <blockquote class="ai-txt" ref=${txtRef} key=${q}>
+
+              <div class="ae-msg bot">
+                <span class="ae-orb" aria-hidden="true"><i></i></span>
+                <div class="ae-ans">
+                  <p class=${'ae-think' + (thinking ? ' is-on' : '')} aria-live="polite">${thinking ? html`<span class="shim">Reading your pages and reviews</span>` : html`<i class="pip"></i>Built from 4 of your sources`}</p>
+                  <blockquote class=${'ae-txt' + (thinking ? ' is-stream' : '')} ref=${txtRef} key=${q + '-' + run}>
                     ${data.txt.map((seg, i) => typeof seg === 'string'
                       ? html`<span key=${'s' + i}>${W(seg)}</span>`
                       : html`<span class="nw" key=${'c' + seg.c}><span role="button" tabIndex="0" class=${'cl ' + AI_COL[seg.c] + (cur === String(seg.c) ? ' on' : '')} aria-pressed=${cur === String(seg.c) ? 'true' : 'false'}
@@ -6560,35 +6717,47 @@ function AiAnswers({ ready }) {
                           onKeyDown=${(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPhraseClick(String(seg.c)); } }}>
                           ${W(seg.t)}<sup>${seg.c + 1}</sup></span></span>`)}
                   </blockquote>
+
+                  <div class="ae-res" aria-label="Where this business appears for the search">
+                    <p class="ae-cap"><${MapPin} size=${12} strokeWidth=${2.2} />Where this business shows up</p>
+                    <ul class="ae-ap" ref=${statRef}>
+                      <li><span>Google results</span><b key=${q + 'a'}>${data.ap[0]}</b></li>
+                      <li><span>Maps pack</span><b key=${q + 'b'}>${data.ap[1]}</b></li>
+                      <li><span>AI answer</span><b key=${q + 'c'}>${data.ap[2]}</b></li>
+                    </ul>
+                  </div>
+
+                  <div class="ae-acts">
+                    <button type="button" onClick=${onCopy} aria-label="Copy the answer">${copied ? html`<${Check} size=${14} strokeWidth=${2.2} />Copied` : html`<${Copy} size=${14} strokeWidth=${2} />Copy`}</button>
+                    <button type="button" onClick=${() => setRun(r => r + 1)} aria-label="Write the answer again"><${RotateCcw} size=${14} strokeWidth=${2} />Regenerate</button>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class=${'deck' + (cur != null ? ' has-on' : '')} ref=${deckRef} aria-live="polite">
-              <div class="deck-in" ref=${tiltRef}>
-                ${data.sh.map((sh, i) => {
-                  const n = String(i), on = cur === n;
-                  return html`<div key=${q + '-' + i} class=${'shp ' + AI_COL[i] + (on ? ' on' : '')}>
-                    <article class="sheet" data-s=${n} onClick=${() => onSheetClick(n)} tabIndex="0" onKeyDown=${(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSheetClick(n); } }}>
-                      <header><b>${i + 1}</b>${AI_ICON[sh.src] ? html`<img src=${AI_ICON[sh.src]} alt="" />` : html`<${Globe} size=${13} strokeWidth=${2} />`}<span>${sh.src}</span><em>${sh.url}</em></header>
-                      <div class="sh-b">${sh.lines.map((l, li) => l === 'm' ? html`<mark key=${li}>${sh.mark}</mark>` : l === 's' ? html`<span class="sh-st" key=${li} aria-hidden="true">★★★★★</span>` : html`<i key=${li} style=${{ width: l + '%' }}></i>`)}</div>
-                      <footer>${sh.foot}</footer>
-                    </article>
-                  </div>`;
-                })}
-              </div>
+
+            <div class=${'ae-srcs' + (cur != null ? ' has-on' : '')} ref=${srcRef} aria-live="polite">
+              <p class="ae-cap">Sources<span>${cur != null ? 'Source ' + (+cur + 1) + ' of 4' : '4 found'}</span></p>
+              ${data.sh.map((sh, i) => {
+                const n = String(i), o = cur === n;
+                return html`<article key=${q + '-' + i} class=${'ae-sc ' + AI_COL[i] + (o ? ' on' : '')} data-s=${n} onClick=${() => onSheetClick(n)} tabIndex="0" aria-expanded=${o ? 'true' : 'false'} onKeyDown=${(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSheetClick(n); } }}>
+                  <header><b>${i + 1}</b>${AI_ICON[sh.src] ? html`<img src=${AI_ICON[sh.src]} alt="" />` : html`<${Globe} size=${13} strokeWidth=${2} />`}<span>${sh.src}</span><em>${sh.url}</em></header>
+                  <div class="ae-q"><div>
+                    ${sh.review ? html`<span class="st" aria-hidden="true">★★★★★</span>` : null}
+                    <p><mark>${sh.mark}</mark></p>
+                    <footer>${sh.foot}<span>Quoted in the answer</span></footer>
+                  </div></div>
+                </article>`;
+              })}
             </div>
-            <svg class="beam" ref=${beamRef} aria-hidden="true"><path d="M0,0" stroke="#fff" /><circle class="d0" r="3" cx="0" cy="0" /><circle r="4" cx="0" cy="0" /></svg>
           </div>
-        </div>
-        <div class="ai-foot">
-          <ul class="appear" aria-label="Where this business appears for the search" ref=${statRef}>
-            <li><span>Google results</span><b key=${q + 'a'}>${data.ap[0]}</b></li>
-            <li><span>Maps pack</span><b key=${q + 'b'}>${data.ap[1]}</b></li>
-            <li><span>AI answer</span><b key=${q + 'c'}>${data.ap[2]}</b></li>
-          </ul>
-          <div class="ai-cta">
-            <a class="btn hx-btn" href="#scan" id="ansCta" onClick=${onCta}><${Roll}>Run a free Maps ranking check<//><span class="ic"><${ArrowRight} size=${16} strokeWidth=${2.2} /></span></a>
-            <small>Free. Runs on this page in 60 seconds.</small>
+
+          <div class="ae-compose">
+            <a class="ae-box" href="#scan" id="ansCta" onClick=${onCta}>
+              <span class="ae-plus" aria-hidden="true"><${MapPin} size=${15} strokeWidth=${2.2} /></span>
+              <span class="ae-in"><span>Run a free Maps ranking check for</span> <b>${data.pre[0]} in ${data.pre[1]}</b><i class="caret" aria-hidden="true"></i></span>
+              <span class="ae-send" aria-hidden="true"><${ArrowUp} size=${17} strokeWidth=${2.4} /></span>
+            </a>
+            <small>Free. Runs on this page in 60 seconds. Answers above are samples.</small>
           </div>
         </div>
       </div>
@@ -9236,7 +9405,7 @@ createRoot(document.getElementById('root')).render(html`<${App} />`);
 (function(){
   var MQ = matchMedia('(max-width: 1180px)'), RM = matchMedia('(prefers-reduced-motion: reduce)');
   var CFG = {
-    where:     { label: 'AI search views', at: '.ai-head', views: [['The answer', ['.ai-win .deck', '.ai-foot']], ['Its sources', ['.ai-win .chat', '.ai-foot']], ['Where you show up', ['.ai-win', '.ai-q']]] },
+    where:     { label: 'AI search views', at: '.ae-top', views: [['The answer', ['.ae-srcs', '.ae-res']], ['Its sources', ['.ae-conv', '.ae-compose']], ['Where you show up', ['.ae-msg.me', '.ae-think', '.ae-txt', '.ae-acts', '.ae-srcs']]] },
     services:  { label: 'Service groups', at: '.sv-head', views: [['Plan', ['.sv-row.red', '.sv-row.green']], ['Rank', ['.sv-row.blue', '.sv-row.green']], ['Prove', ['.sv-row.blue', '.sv-row.red']]] },
     scan:      { label: 'Scan views', at: '.sc-head', views: [['Run the scan', ['.bres']], ['Read the result', ['.sbar', '.bmap']]] },
     industries:{ label: 'Industry views', at: '.in-left', views: [['What buyers search', ['.in-moves']], ['Where we start', ['.in-dev']]] },
@@ -9297,6 +9466,7 @@ createRoot(document.getElementById('root')).render(html`<${App} />`);
       if (!MQ.matches) return;
       var t = e.target;
       var cpl = t.closest && t.closest('#results .cpl'); if (cpl) { setTimeout(function(){ setView(document.getElementById('results'), 0, true); }, 60); return; }
+      var cl = t.closest && t.closest('#where .ae-txt .cl'); if (cl) { setTimeout(function(){ setView(document.getElementById('where'), 1, true); }, 120); return; }
       var stp = t.closest && t.closest('#pricing .pq-step'); if (stp) { setTimeout(function(){ setView(document.getElementById('pricing'), 1, true); }, 60); return; }
       var pg = t.closest && t.closest('#process .pg-row, #process .pr-dot, #process .pg-bar'); if (pg) { setTimeout(function(){ setView(document.getElementById('process'), 1, true); }, 60); return; }
     }, true);
