@@ -5105,6 +5105,41 @@ main>section[data-ch] .h2{margin-top:0!important}
 .kf-lt small{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px!important}
 .kd-bar{display:block;width:120px;height:3px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#FBBC05 50% 75%,#34A853 75%)}
 
+
+/* ===== header: same lockup as the footer (portrait + wordmark + tagline + colour bar) ===== */
+.hdr.is-away{transform:none!important}
+header .logo{gap:13px!important;align-items:center!important}
+header .logo-mark,header .lm3{width:52px!important;height:52px!important;flex:0 0 52px}
+header .lm3{display:block!important;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 8px 22px -10px rgba(0,0,0,.7)!important}
+header .kd-lock{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important}
+header .kd-lock .kd-wm{display:block!important;font-size:22px!important;line-height:1!important;letter-spacing:.02em!important;color:#fff!important;font-weight:300!important;white-space:nowrap}
+header .kd-lock .kd-wm strong{font-weight:800;color:#fff}
+header .kd-lock .kd-tag{display:block!important;margin-top:5px;font-size:8.6px!important;line-height:1.1!important;letter-spacing:.06em!important;text-transform:uppercase;color:rgba(255,255,255,.62)!important;font-weight:500;white-space:nowrap;opacity:1!important}
+header .kd-lock .kd-tag i{font-style:normal}
+header .kd-rule{display:block!important;margin-top:6px;width:108px;height:3px;border-radius:3px;background:linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#FBBC05 50% 75%,#34A853 75%)}
+header .kd-rule em{display:none}
+@media (min-width:1181px) and (max-width:1400px){
+  .hdr-in .hdr-side.l{flex:0 0 auto!important}
+  .hdr-in .hdr-side.r{flex:0 0 auto!important}
+  .hdr-in nav{margin:0 auto}
+  .hdr-in nav .nav-pill > li > a,.hdr-in nav .nav-pill > li > button{padding-left:10px!important;padding-right:10px!important}
+  .hdr-in .hdr-side.r .call .lbl{display:none!important}
+  header .logo-mark,header .lm3{width:48px!important;height:48px!important;flex-basis:48px}
+  header .kd-lock .kd-tag{font-size:8px!important;letter-spacing:.04em!important}
+}
+@media (max-width:1180px){
+  header .logo-mark,header .lm3{width:46px!important;height:46px!important;flex-basis:46px}
+  header .kd-lock .kd-wm{font-size:20px!important}
+  header .kd-lock .kd-tag{font-size:7.6px!important}
+}
+@media (max-width:520px){
+  header .logo{gap:10px!important}
+  header .logo-mark,header .lm3{width:40px!important;height:40px!important;flex-basis:40px}
+  header .kd-lock .kd-wm{font-size:18px!important}
+  header .kd-lock .kd-tag{display:none!important}
+  header .kd-rule{width:84px;margin-top:6px}
+}
+
 /* ================= MOBILE + TABLET SCENES (<=1180px). Nothing here applies to desktop. ================= */
 .mbv,.mb-ind{display:none}
 @media (max-width:1180px){
@@ -5443,7 +5478,7 @@ function Logo() {
   return html`
     <a class="logo" href="#top" aria-label="Kunal Dabi home">
       <span class="logo-mark"><span class="lm3" ref=${ref}><${Mark} id="lgh" /></span></span>
-      <span class="logo-text"><b class="kd-wm"><strong>Kunal</strong> Dabi</b><small>SEO consultant and strategist</small></span>
+      <span class="logo-text kd-lock"><b class="kd-wm"><strong>Kunal</strong> Dabi</b><small class="kd-tag">SEO strategist<i> · </i>Growth consultant<i> · </i>Digital partner</small><i class="kd-rule" aria-hidden="true"><em></em></i></span>
     </a>`;
 }
 
